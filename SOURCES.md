@@ -118,3 +118,47 @@ All quotations were checked verbatim against the files on 20 December 2026 with 
 6. The First Introduction to the *Critique of Judgment* has not been separately checked in the present Gutenberg edition.
 7. Meredith's translation of the *Critique of Judgement* — never sought; Bernard is on disk.
 8. Relevant papers on generative models, optimization from human feedback, and goal attribution in artificial systems: NOT YET FETCHED; they are named here only by their generally known procedures and not quoted.
+
+## 5. Neuere Logik, Raum und Zeit (`/workspace/kant-likeness/sources/`)
+
+Auf Drew Arrowoods Wort ("Fetch what you want on logic and spacetime", "Do so.") liegen diese gemeinfreien Grundschriften unter `/workspace/kant-likeness/sources/` und sind in `SOURCES-LOGIC-SPACETIME.md` verzeichnet. Sie werden hier nur aufgeführt, soweit sie in diesem Repositorium angeführt sind. Alle erschienen vor 1931 und sind in den Vereinigten Staaten gemeinfrei. „L“ ist die Zeile der gespeicherten Datei.
+
+| Datei | Werk / Ausgabe | Bytes / Zeilen | Gemeinfreiheit | Angeführt in |
+|---|---|---|---|---|
+| `logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt` | Gottlob Frege, *Die Grundlagen der Arithmetik*, Breslau 1884, deutsch (Project Gutenberg Nr. 48312) | 259.620 / 5.035 | Original 1884 | Vorrede § 7 (L4463–4465); Teleologie § 7 (L2802); englisch als eigene Übersetzung |
+| `logic/hilbert-1902-foundations-of-geometry-townsend-en-pg17384.txt` | David Hilbert, *The Foundations of Geometry*, übers. E. J. Townsend, Open Court 1902 | 195.985 / 4.334 | Übersetzung 1902 | Vorrede § 7 (L265, L274–275); deutsch als eigene Übersetzung |
+| `logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt` | Bertrand Russell, *Introduction to Mathematical Philosophy*, London 1919 | 410.324 / 1.699 | Original 1919 | Vorrede § 7 (L151); Teleologie § 7 (L1427); deutsch als eigene Übersetzung |
+| `spacetime/riemann-1854-hypothesen-geometrie-de-wilkins-ia.txt` | Bernhard Riemann, *Über die Hypothesen, welche der Geometrie zu Grunde liegen*, 1854, deutsch (Abschrift D. R. Wilkins; weiche Trennstriche als U+00AC) | 39.326 / 756 | Original 1854/1868 | Ästhetik § 9 (L586, L594, L597–598) |
+| `spacetime/riemann-1873-on-the-hypotheses-clifford-en-ia-ocr.txt` | Riemann, *On the Hypotheses which lie at the Bases of Geometry*, übers. W. K. Clifford, 1873 (Cliffords *Mathematical Papers*, 1882); fehlerhafte OCR-Abschrift | 35.142 / 687 | Übersetzung 1873 | Ästhetik § 9 (L541–542), nur lesbare Stellen |
+| `spacetime/poincare-1905-science-and-hypothesis-greenstreet-en-pg37157.txt` | Henri Poincaré, *Science and Hypothesis*, übers. W. J. Greenstreet, 1905 (Project Gutenberg Nr. 37157) | 377.351 / 8.648 | Übersetzung 1905 | Ästhetik § 9 (L2338–2340, L2357–2358); deutsch als eigene Übersetzung |
+| `spacetime/einstein-1920-relativity-special-general-lawson-en-pg30155.txt` | Albert Einstein, *Relativity: The Special and General Theory*, übers. R. W. Lawson, 1920 (Project Gutenberg Nr. 30155) | 186.905 / 3.762 | Übersetzung 1920 | Ästhetik § 9 (L2918, L2921–2924); deutsch als eigene Übersetzung |
+| `spacetime/einstein-1922-sidelights-on-relativity-en-pg7333.txt` | Einstein, *Sidelights on Relativity*, englisch, Methuen 1922 (Project Gutenberg Nr. 7333) | 51.766 / 911 | 1922 | Ästhetik § 9 (L337–339); deutsch als eigene Übersetzung |
+| `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt` | Hermann Minkowski, *Raum und Zeit*, Vortrag 1908, deutsch (Wikisource) | 36.125 / 278 | 1908/1909 | Teleologie § 8 (L47) |
+| `spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt` | *The Principle of Relativity*, übers. M. N. Saha und S. N. Bose, Calcutta 1920, darin Minkowski, *Space and Time* (Project Gutenberg Nr. 66944) | 408.741 / 9.234 | Übersetzung 1920 | Teleologie § 8 (L4913–4915) |
+
+Alle Anführungen aus diesem Regal werden von `verify_quotes.py` wortgetreu gegen die genannte Datei und gegen die angegebene Zeile L geprüft.
+
+Weiterhin NOT YET FETCHED und darum nicht angeführt: Charles Darwin und die Schriften der Entwickelungslehre; die neuere Thermodynamik, auch die fern vom Gleichgewicht; die neuere Kosmologie zu Ausdehnung und Horizonten des Weltalls; Freges *Begriffsschrift* (1879); Freges *Über Sinn und Bedeutung*, S. 37–50.
+
+---
+
+## 5. Modern logic, space, and time (`/workspace/kant-likeness/sources/`)
+
+On Drew Arrowood's word ("Fetch what you want on logic and spacetime", "Do so."), these public-domain foundational writings lie under `/workspace/kant-likeness/sources/` and are indexed in `SOURCES-LOGIC-SPACETIME.md`. Only those quoted in this repository are listed here. All were published before 1931 and are in the public domain in the United States. "L" is the line of the saved file.
+
+| File | Work / edition | Bytes / lines | Public-domain basis | Quoted in |
+|---|---|---|---|---|
+| `logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt` | Gottlob Frege, *Die Grundlagen der Arithmetik*, Breslau 1884, German (Project Gutenberg no. 48312) | 259,620 / 5,035 | original 1884 | Preface § 7 (L4463–4465); Teleology § 7 (L2802); English as own translation |
+| `logic/hilbert-1902-foundations-of-geometry-townsend-en-pg17384.txt` | David Hilbert, *The Foundations of Geometry*, trans. E. J. Townsend, Open Court 1902 | 195,985 / 4,334 | translation 1902 | Preface § 7 (L265, L274–275); German as own translation |
+| `logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt` | Bertrand Russell, *Introduction to Mathematical Philosophy*, London 1919 | 410,324 / 1,699 | original 1919 | Preface § 7 (L151); Teleology § 7 (L1427); German as own translation |
+| `spacetime/riemann-1854-hypothesen-geometrie-de-wilkins-ia.txt` | Bernhard Riemann, *Über die Hypothesen, welche der Geometrie zu Grunde liegen*, 1854, German (transcription by D. R. Wilkins; soft hyphens as U+00AC) | 39,326 / 756 | original 1854/1868 | Aesthetic § 9 (L586, L594, L597–598) |
+| `spacetime/riemann-1873-on-the-hypotheses-clifford-en-ia-ocr.txt` | Riemann, *On the Hypotheses which lie at the Bases of Geometry*, trans. W. K. Clifford, 1873 (Clifford's *Mathematical Papers*, 1882); faulty OCR transcription | 35,142 / 687 | translation 1873 | Aesthetic § 9 (L541–542), legible passages only |
+| `spacetime/poincare-1905-science-and-hypothesis-greenstreet-en-pg37157.txt` | Henri Poincaré, *Science and Hypothesis*, trans. W. J. Greenstreet, 1905 (Project Gutenberg no. 37157) | 377,351 / 8,648 | translation 1905 | Aesthetic § 9 (L2338–2340, L2357–2358); German as own translation |
+| `spacetime/einstein-1920-relativity-special-general-lawson-en-pg30155.txt` | Albert Einstein, *Relativity: The Special and General Theory*, trans. R. W. Lawson, 1920 (Project Gutenberg no. 30155) | 186,905 / 3,762 | translation 1920 | Aesthetic § 9 (L2918, L2921–2924); German as own translation |
+| `spacetime/einstein-1922-sidelights-on-relativity-en-pg7333.txt` | Einstein, *Sidelights on Relativity*, English, Methuen 1922 (Project Gutenberg no. 7333) | 51,766 / 911 | 1922 | Aesthetic § 9 (L337–339); German as own translation |
+| `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt` | Hermann Minkowski, *Raum und Zeit*, lecture 1908, German (Wikisource) | 36,125 / 278 | 1908/1909 | Teleology § 8 (L47) |
+| `spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt` | *The Principle of Relativity*, trans. M. N. Saha and S. N. Bose, Calcutta 1920, including Minkowski, *Space and Time* (Project Gutenberg no. 66944) | 408,741 / 9,234 | translation 1920 | Teleology § 8 (L4913–4915) |
+
+All quotations from this shelf are checked by `verify_quotes.py` verbatim against the named file and against the stated line L.
+
+Still NOT YET FETCHED and therefore not quoted: Charles Darwin and the writings of the theory of evolution; modern thermodynamics, including that far from equilibrium; modern cosmology on the expansion and horizons of the universe; Frege's *Begriffsschrift* (1879); Frege's *Über Sinn und Bedeutung*, pp. 37–50.
