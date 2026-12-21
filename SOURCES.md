@@ -101,7 +101,7 @@ All quotations were checked verbatim against the files on 20 December 2026 with 
 2. Englisch für *Über den Gebrauch teleologischer Principien in der Philosophie* (1788) — eigene Übersetzung, gekennzeichnet.
 3. Englisch für *Beobachtungen über das Gefühl des Schönen und Erhabenen* (1764) — die englische Sammelausgabe von 1799 liegt auf der Arbeitsplatte (`en-essays-and-treatises-1799-vol2-ia.txt`), aber nur als fehlerhafte OCR-Abschrift; darum ist die englische Wiedergabe von AA II 253 als eigene Übersetzung gekennzeichnet und nicht aus dieser Abschrift angeführt.
 4. Englisch für *Von den verschiedenen Racen der Menschen* (1775), *Der Streit der Fakultäten* (1798) und *Die Metaphysik der Sitten* (AA VI).
-5. Georg Forsters und J. G. Herders Entgegnungen zur Rassenfrage (N3).
+5. Georg Forsters und J. G. Herders Entgegnungen zur Rassenfrage (N3) — nun auf der Arbeitsplatte, siehe § 5; angeführt in Teleologie § 5 und § 8.
 6. Die erste Einleitung in die *Kritik der Urtheilskraft* ist in der vorliegenden Gutenberg-Ausgabe nicht gesondert geprüft.
 7. Merediths Übersetzung der *Critique of Judgement* — nie gesucht; Bernard liegt vor.
 8. Einschlägige Arbeiten zu erzeugenden Modellen, Optimirung auf menschliche Rückmeldung und Zielzuschreibung bei künstlichen Systemen: NOT YET FETCHED; sie werden hier nur nach ihren allgemein bekannten Verfahren benannt und nicht angeführt.
@@ -114,12 +114,12 @@ All quotations were checked verbatim against the files on 20 December 2026 with 
 2. English for *On the Use of Teleological Principles in Philosophy* (1788) — own translation, marked.
 3. English for *Observations on the Feeling of the Beautiful and Sublime* (1764) — the 1799 English collected edition is on disk (`en-essays-and-treatises-1799-vol2-ia.txt`), but only as a noisy OCR scan; that is why the English rendering of AA II 253 is marked own translation and is not quoted from that scan.
 4. English for *Of the Different Races of Human Beings* (1775), *The Conflict of the Faculties* (1798), and *The Metaphysics of Morals* (AA VI).
-5. Georg Forster's and J. G. Herder's replies on race (N3).
+5. Georg Forster's and J. G. Herder's replies on race (N3) — now on disk, see § 5; quoted in Teleology § 5 and § 8.
 6. The First Introduction to the *Critique of Judgment* has not been separately checked in the present Gutenberg edition.
 7. Meredith's translation of the *Critique of Judgement* — never sought; Bernard is on disk.
 8. Relevant papers on generative models, optimization from human feedback, and goal attribution in artificial systems: NOT YET FETCHED; they are named here only by their generally known procedures and not quoted.
 
-## 5. Neuere Logik, Raum und Zeit (`/workspace/kant-likeness/sources/`)
+## 5. Neuere Logik, Raum und Zeit; Gegner des 18. Jahrhunderts, Abstammungslehre und Thermodynamik (`/workspace/kant-likeness/sources/`)
 
 Auf Drew Arrowoods Wort ("Fetch what you want on logic and spacetime", "Do so.") liegen diese gemeinfreien Grundschriften unter `/workspace/kant-likeness/sources/` und sind in `SOURCES-LOGIC-SPACETIME.md` verzeichnet. Sie werden hier nur aufgeführt, soweit sie in diesem Repositorium angeführt sind. Alle erschienen vor 1931 und sind in den Vereinigten Staaten gemeinfrei. „L“ ist die Zeile der gespeicherten Datei.
 
@@ -135,14 +135,23 @@ Auf Drew Arrowoods Wort ("Fetch what you want on logic and spacetime", "Do so.")
 | `spacetime/einstein-1922-sidelights-on-relativity-en-pg7333.txt` | Einstein, *Sidelights on Relativity*, englisch, Methuen 1922 (Project Gutenberg Nr. 7333) | 51.766 / 911 | 1922 | Ästhetik § 9 (L337–339); deutsch als eigene Übersetzung |
 | `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt` | Hermann Minkowski, *Raum und Zeit*, Vortrag 1908, deutsch (Wikisource) | 36.125 / 278 | 1908/1909 | Teleologie § 8 (L47) |
 | `spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt` | *The Principle of Relativity*, übers. M. N. Saha und S. N. Bose, Calcutta 1920, darin Minkowski, *Space and Time* (Project Gutenberg Nr. 66944) | 408.741 / 9.234 | Übersetzung 1920 | Teleologie § 8 (L4913–4915) |
+| `critics/forster-1786-noch-etwas-ueber-die-menschenracen-de-saemmtl-schriften-bd4-1843-ia-ocr.txt` | Georg Forster, *Noch etwas über die Menschenraßen*, *Der Teutsche Merkur*, Oktober/November 1786, deutsch; *Georg Forster's sämmtliche Schriften*, Bd. 4, 1843, dort überschrieben *Etwas über die Menſchenracen.* (Internet Archive 10603879bsb, OCR) | 70.468 / 1.314 | 1786/1843 | Teleologie § 5 und § 8 (L3, L56–59, L590–591, L655–656, L656–658); englisch als eigene Übersetzung |
+| `critics/herder-1785-ideen-zur-philosophie-der-geschichte-der-menschheit-teil2-1794-de-ia-ocr.txt` | J. G. Herder, *Ideen zur Philosophie der Geschichte der Menschheit*, Zweiter Theil (1785), Ausgabe 1794, deutsch; Siebentes Buch (Internet Archive 11731681bsb, OCR) | 490.777 / 14.040 | 1785/1794 | Teleologie § 5 und § 8 (L3345–3348, L3356–3360, L3384–3386); englisch als eigene Übersetzung |
+| `biology/darwin-1859-origin-of-species-1st-ed-en-pg1228.txt` | Charles Darwin, *On the Origin of Species by Means of Natural Selection*, 1. Auflage, London 1859, englisch (Project Gutenberg Nr. 1228) | 970.611 / 16.574 | Original 1859 | Teleologie § 8 (L2672–2674, L5845–5846, L8715–8717, L14424–14426); deutsch als eigene Übersetzung |
+| `biology/darwin-1872-origin-of-species-6th-ed-en-pg2009.txt` | Darwin, *The Origin of Species*, 6. Auflage, 1872, englisch (Project Gutenberg Nr. 2009) | 1.302.998 / 21.954 | Original 1872 | Teleologie § 8 (L3300–3303); deutsch als eigene Übersetzung |
+| `physics/clausius-1867-mechanical-theory-of-heat-hirst-en-ia-ocr.txt` | Rudolf Clausius, *The Mechanical Theory of Heat*, hg. T. Archer Hirst, London 1867, englisch (Internet Archive mechanicaltheor04claugoog, OCR) | 805.499 / 22.045 | Übersetzung 1867 | Teleologie § 8 (L21034–21035, L21426–21428, L21494, L21496); deutsch als eigene Übersetzung |
+| `physics/boltzmann-1896-vorlesungen-ueber-gastheorie-teil1-de-dta.txt` | Ludwig Boltzmann, *Vorlesungen über Gastheorie*, I. Theil, Leipzig 1896, deutsch (Deutsches Textarchiv, korrigirte Abschrift) | 364.904 / 8.701 | Original 1896 | Teleologie § 8 (L2841–2842); englisch als eigene Übersetzung |
+| `physics/boltzmann-1905-populaere-schriften-de-ia-ocr.txt` | Boltzmann, *Populäre Schriften*, Leipzig 1905, deutsch (Internet Archive populreschrifte00boltgoog, OCR) | 996.571 / 22.134 | Original 1905 | Teleologie § 8 (L2105–2106, L17947–17948, L17952–17956, L17971–17972); englisch als eigene Übersetzung |
+
+Auf Drew Arrowoods Wort (*Keep fetching and developing*) liegen ferner die Gegner des 18. Jahrhunderts, Darwin und die Thermodynamik unter `/workspace/kant-likeness/sources/critics/`, `biology/` und `physics/`, verzeichnet in `SOURCES-CRITICS-SCIENCE.md`; die hier angeführten sind unten mit aufgeführt.
 
 Alle Anführungen aus diesem Regal werden von `verify_quotes.py` wortgetreu gegen die genannte Datei und gegen die angegebene Zeile L geprüft.
 
-Weiterhin NOT YET FETCHED und darum nicht angeführt: Charles Darwin und die Schriften der Entwickelungslehre; die neuere Thermodynamik, auch die fern vom Gleichgewicht; die neuere Kosmologie zu Ausdehnung und Horizonten des Weltalls; Freges *Begriffsschrift* (1879); Freges *Über Sinn und Bedeutung*, S. 37–50.
+Weiterhin NOT YET FETCHED und darum nicht angeführt: die Thermodynamik fern vom Gleichgewicht (Prigogine); Clausius’ deutsche Abhandlung von 1865; englische Übersetzungen von Forster und Herder; die neuere Kosmologie zu Ausdehnung und Horizonten des Weltalls; Freges *Begriffsschrift* (1879); Freges *Über Sinn und Bedeutung*, S. 37–50.
 
 ---
 
-## 5. Modern logic, space, and time (`/workspace/kant-likeness/sources/`)
+## 5. Modern logic, space, and time; eighteenth-century critics, theory of descent, and thermodynamics (`/workspace/kant-likeness/sources/`)
 
 On Drew Arrowood's word ("Fetch what you want on logic and spacetime", "Do so."), these public-domain foundational writings lie under `/workspace/kant-likeness/sources/` and are indexed in `SOURCES-LOGIC-SPACETIME.md`. Only those quoted in this repository are listed here. All were published before 1931 and are in the public domain in the United States. "L" is the line of the saved file.
 
@@ -158,7 +167,16 @@ On Drew Arrowood's word ("Fetch what you want on logic and spacetime", "Do so.")
 | `spacetime/einstein-1922-sidelights-on-relativity-en-pg7333.txt` | Einstein, *Sidelights on Relativity*, English, Methuen 1922 (Project Gutenberg no. 7333) | 51,766 / 911 | 1922 | Aesthetic § 9 (L337–339); German as own translation |
 | `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt` | Hermann Minkowski, *Raum und Zeit*, lecture 1908, German (Wikisource) | 36,125 / 278 | 1908/1909 | Teleology § 8 (L47) |
 | `spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt` | *The Principle of Relativity*, trans. M. N. Saha and S. N. Bose, Calcutta 1920, including Minkowski, *Space and Time* (Project Gutenberg no. 66944) | 408,741 / 9,234 | translation 1920 | Teleology § 8 (L4913–4915) |
+| `critics/forster-1786-noch-etwas-ueber-die-menschenracen-de-saemmtl-schriften-bd4-1843-ia-ocr.txt` | Georg Forster, "Noch etwas über die Menschenraßen", *Der Teutsche Merkur*, October/November 1786, German; *Georg Forster's sämmtliche Schriften*, vol. 4, 1843, there headed "Etwas über die Menſchenracen." (Internet Archive 10603879bsb, OCR) | 70,468 / 1,314 | 1786/1843 | Teleology § 5 and § 8 (L3, L56–59, L590–591, L655–656, L656–658); English as own translation |
+| `critics/herder-1785-ideen-zur-philosophie-der-geschichte-der-menschheit-teil2-1794-de-ia-ocr.txt` | J. G. Herder, *Ideen zur Philosophie der Geschichte der Menschheit*, Part Two (1785), edition of 1794, German; Seventh Book (Internet Archive 11731681bsb, OCR) | 490,777 / 14,040 | 1785/1794 | Teleology § 5 and § 8 (L3345–3348, L3356–3360, L3384–3386); English as own translation |
+| `biology/darwin-1859-origin-of-species-1st-ed-en-pg1228.txt` | Charles Darwin, *On the Origin of Species by Means of Natural Selection*, 1st edition, London 1859, English (Project Gutenberg no. 1228) | 970,611 / 16,574 | original 1859 | Teleology § 8 (L2672–2674, L5845–5846, L8715–8717, L14424–14426); German as own translation |
+| `biology/darwin-1872-origin-of-species-6th-ed-en-pg2009.txt` | Darwin, *The Origin of Species*, 6th edition, 1872, English (Project Gutenberg no. 2009) | 1,302,998 / 21,954 | original 1872 | Teleology § 8 (L3300–3303); German as own translation |
+| `physics/clausius-1867-mechanical-theory-of-heat-hirst-en-ia-ocr.txt` | Rudolf Clausius, *The Mechanical Theory of Heat*, ed. T. Archer Hirst, London 1867, English (Internet Archive mechanicaltheor04claugoog, OCR) | 805,499 / 22,045 | translation 1867 | Teleology § 8 (L21034–21035, L21426–21428, L21494, L21496); German as own translation |
+| `physics/boltzmann-1896-vorlesungen-ueber-gastheorie-teil1-de-dta.txt` | Ludwig Boltzmann, *Vorlesungen über Gastheorie*, Part I, Leipzig 1896, German (Deutsches Textarchiv, corrected transcription) | 364,904 / 8,701 | original 1896 | Teleology § 8 (L2841–2842); English as own translation |
+| `physics/boltzmann-1905-populaere-schriften-de-ia-ocr.txt` | Boltzmann, *Populäre Schriften*, Leipzig 1905, German (Internet Archive populreschrifte00boltgoog, OCR) | 996,571 / 22,134 | original 1905 | Teleology § 8 (L2105–2106, L17947–17948, L17952–17956, L17971–17972); English as own translation |
+
+On Drew Arrowood's word ("Keep fetching and developing"), the eighteenth-century critics, Darwin, and thermodynamics also lie under `/workspace/kant-likeness/sources/critics/`, `biology/`, and `physics/`, indexed in `SOURCES-CRITICS-SCIENCE.md`; those quoted here are listed below as well.
 
 All quotations from this shelf are checked by `verify_quotes.py` verbatim against the named file and against the stated line L.
 
-Still NOT YET FETCHED and therefore not quoted: Charles Darwin and the writings of the theory of evolution; modern thermodynamics, including that far from equilibrium; modern cosmology on the expansion and horizons of the universe; Frege's *Begriffsschrift* (1879); Frege's *Über Sinn und Bedeutung*, pp. 37–50.
+Still NOT YET FETCHED and therefore not quoted: thermodynamics far from equilibrium (Prigogine); Clausius's German paper of 1865; English translations of Forster and Herder; modern cosmology on the expansion and horizons of the universe; Frege's *Begriffsschrift* (1879); Frege's *Über Sinn und Bedeutung*, pp. 37–50.

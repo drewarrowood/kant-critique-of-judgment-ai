@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """verify_quotes.py — check every quotation in the repo's Markdown files against the sources on disk.
 German quotes use „...“; English quotes attributed to a translation on disk use "...".
-Sources: Kant's works in /workspace/kant-seed/sources/; the logic and spacetime shelf in
-/workspace/kant-likeness/sources/{logic,spacetime}/.
-A „...“ quotation is a Kant quotation unless its citation names a shelf file (logic/... or spacetime/...);
+Sources: Kant's works in /workspace/kant-seed/sources/; the logic and spacetime shelf and the shelf of critics, biology and physics in
+/workspace/kant-likeness/sources/{logic,spacetime,critics,biology,physics}/.
+A „...“ quotation is a Kant quotation unless its citation names a shelf file (logic/..., spacetime/..., critics/..., biology/... or physics/...);
 a "..." quotation is checked when it is attributed to Bernard (Kant) or to a shelf file/author.
 Every checked quotation must also occur inside the cited file lines L (with one line of tolerance).
 Normalization: whitespace collapsed; Gutenberg emphasis '=' and '_' removed; inline markers |p.l| and
@@ -19,6 +19,7 @@ ROOT=os.path.dirname(os.path.abspath(__file__))
 def norm(s):
     s=s.replace('\u00ad','').replace('`','')
     s=re.sub(r'\u00ac\s*\n\s*','',s)
+    s=re.sub(r'\u2e17\s*\n\s*','',s)  # Fraktur line-end hyphen in IA OCR texts
     s=re.sub(r'(\w)-\n\s*(\w)',r'\1\2',s)
     s=re.sub(r'\|\d+\.\d+\|',' ',s)
     s=re.sub(r'#\d+#',' ',s)
@@ -38,12 +39,12 @@ kant={}
 for f in sorted(glob.glob(SRC+'*.txt')):
     kant[os.path.basename(f)]=norm(open(f,encoding='utf-8').read())
 shelf_paths={}
-for f in sorted(glob.glob(SHELF+'logic/*.txt')+glob.glob(SHELF+'spacetime/*.txt')):
+for f in sorted(glob.glob(SHELF+'logic/*.txt')+glob.glob(SHELF+'spacetime/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'physics/*.txt')):
     shelf_paths[os.path.basename(os.path.dirname(f))+'/'+os.path.basename(f)]=f
 de_all=' '.join(v for k,v in kant.items() if k.startswith('de-'))
 en_all=' '.join(v for k,v in kant.items() if k.startswith('en-'))
 
-SHELF_RE=re.compile(r'((?:logic|spacetime)/[\w.\-]+\.txt)')
+SHELF_RE=re.compile(r'((?:logic|spacetime|critics|biology|physics)/[\w.\-]+\.txt)')
 L_RE=re.compile(r'\bL(\d+)(?:[\u2013-](\d+))?')
 
 def cite_after(t, end, limit=420):
@@ -131,7 +132,7 @@ print(f"Kant German quotations: {len(res['de'])}, mismatches: {len(df)}")
 for x in df: print('  DE MISS', x['file'], '|', x['quote'])
 print(f"Kant English quotations attributed to translations on disk (Bernard): {len(res['en'])}, mismatches: {len(ef)}")
 for x in ef: print('  EN MISS', x['file'], '|', x['quote'])
-print(f"Logic/spacetime shelf quotations (verbatim + cited file line L): {len(res['shelf'])}, mismatches: {len(sf)}")
+print(f"Shelf quotations (logic, spacetime, critics, biology, physics) (verbatim + cited file line L): {len(res['shelf'])}, mismatches: {len(sf)}")
 for x in res['shelf']:
     print('  ', 'OK  ' if x['ok'] else 'MISS', x['file'], x['src'], x['L'], '|', x['quote'])
 print(f"A/B-like page tokens: {len(res['ab'])}")

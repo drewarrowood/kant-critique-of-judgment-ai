@@ -53,6 +53,10 @@ Die Schrift vertheidigt die Lehre von den Menschenracen, die Kant 1775 vorgetrag
 
 Diese Anwendung wird hier nicht als Thatsache vertheidigt. Daß ein leitendes Princip für die Beobachtung nöthig sein kann, ist eine methodische Bemerkung; daß dieses Princip eine Rangordnung oder eine ursprüngliche Bestimmung von Menschengruppen ergebe, folgt daraus nicht. Forster und Herder haben zu Lebzeiten Kants widersprochen; die Ausrede, damals habe jedermann so gedacht, ist also nicht zulässig (N3/Hu3). Für die Frage nach künstlichen Systemen ist dies nicht bloß eine historische Anmerkung: wer ein leitendes Princip der Betrachtung — etwa die Annahme, ein System habe Ziele — in eine Bestimmung des Gegenstandes verwandelt, wiederholt in anderer Gestalt den Fehler, ein regulatives Princip constitutiv zu gebrauchen.
 
+Nun liegen die Einwürfe selbst im Wortlaut vor, und sie sollen nicht bloß nach meinem eigenen Bericht von 1788 gehört werden. Georg Forster schreibt 1786 im Teutschen Merkur, in dieser Ausgabe von 1843 unter der Überschrift „Etwas über die Menſchenracen.“ (`critics/forster-1786-noch-etwas-ueber-die-menschenracen-de-saemmtl-schriften-bd4-1843-ia-ocr.txt`, L3): „Ich habe daher die beiden lehrreichen Abhandlungen des vortrefflichen Herrn Profeſſors Kant im November 1785, und im Januar 1786, Ihrer Monatsſchrift, mit doppeltem Vergnuͤgen geleſen;“ (ebenda, L56–59). Gegen die Naturgeschichte, die nach Erzeugung und Abstamm urtheilt, wendet er ein: „Allein in dieſem Sinne duͤrfte die Naturgeſchichte wol nur eine Wiſſenſchaft fuͤr Goͤtter und nicht fuͤr Menſchen ſein.“ (ebenda, L655–656), und er fragt: „Wer iſt vermoͤgend, den Stammbaum auch nur einer einzigen Varielaͤt bis zu ihrer Gattung hinauf darzulegen“ (ebenda, L656–658; `Varielaͤt` steht so im Scan für `Varietät`). Daß der Unterschied der Menschen kein Unterschied der Gattung sei, sagt er deutlich: „Die Abweichung iſt ſehr gering: die beiden Menſchen, der ſchwarze und der weiße, ſtehen ganz nahe neben einander;“ (ebenda, L590–591).
+
+Johann Gottfried Herder schreibt im Siebenten Buch der *Ideen zur Philosophie der Geschichte der Menschheit* (1785; hier die Ausgabe von 1794): „vier oder fuͤnf Abtheilungen deſſelben, die urſpruͤnglich nach Gegenden oder gar nach Farben gemacht waren, Kacen zu nennen gewaget, ich ſehe keine Urſache dieſer Benennung.“ (`critics/herder-1785-ideen-zur-philosophie-der-geschichte-der-menschheit-teil2-1794-de-ia-ocr.txt`, L3356–3360; `Kacen` steht so im Scan für `Racen`). Und weiter: „Kurz, weder vier oder fuͤnf Racen, noch ausſchließende Varietäten giebr es auf der Erde.“ (ebenda, L3384–3386; `giebr` steht so im Scan für `giebt`). Den sittlichen Schluß zieht er ohne Umschweif: „aber wohl der Amerikaner, der Neger. Ihn alſo ſollt du nicht unterdruͤcken, nicht morden, nicht ſtehlen: denn er iſt ein Menſch, wie du biſt;“ (ebenda, L3345–3348). Damit ist aus den Quellen selbst erwiesen, daß der Widerspruch zu meinen Lebzeiten vorlag (N3/Hu3). Die Scanfehler der Abschriften sind hier unverändert wiedergegeben; sie ändern den Sinn der Stellen nicht.
+
 ## § 6. Fehlschlagstest der teleologischen Urtheilskraft
 
 Die Behauptung dieses Theils lautet: *Ein künstliches System ist nach dem Maßstab der dritten Kritik eine Maschine mit bewegender, nicht mit bildender Kraft; die Zuschreibung von Zielen, Handlungsmacht oder einem Zweck der Ausrichtung ist höchstens eine regulative Heuristik und niemals ein constitutiver Beweis innerer Zweckmäßigkeit.*
@@ -95,29 +99,192 @@ Die Datei enthält zwei Modelle. Die Uhr uhr hat drei Räder, deren keines ein a
 
 Die Antinomie wird durch den Unterschied des Gebrauchs dargestellt:
 
+Die frühere Fassung dieser Stelle setzte die Vereinbarkeit der regulativen Maximen als `True`. Das war ehrlich als Schwäche vermerkt; es bewies nichts, weil jede beliebige Behauptung, die als `True` gesetzt wird, gilt. Nun wird die Vereinbarkeit modelltheoretisch bestimmt: Es wird gesagt, was es heißt, daß eine Nachforschung eine regulative Maxime erfüllt, und es wird eine einzige Nachforschung angegeben, die beide Maximen zugleich erfüllt. Der Code folgt Zeile für Zeile der Datei:
+
 ```lean
-inductive Maxim where
-  | mechanism
-  | teleologie
+-/
+structure InquiryDomain where
+  gegenstaende : Nat
+  organisirt : Fin gegenstaende → Bool
+  causalgesetzGefunden : Fin gegenstaende → Bool
 
-inductive Gebrauch where
-  | constitutiv
-  | regulativ
+/--
+  Eine Nachforschungspolitik: wie ein Forschender verfährt. mechanischeSuche x sagt, ob er
+  für den Gegenstand x eine mechanische Erklärung sucht; teleologischeLeitfaden x, ob er
+  die Frage, wozu die Theile dienen, als Leitfaden gebraucht; heuristisch sagt, ob dieser
+  Leitfaden nur heuristisch, nicht als Behauptung über die Natur an sich, gebraucht wird.
+  ---
+  An inquiry policy: how an investigator proceeds. mechanischeSuche x says whether he seeks
+  a mechanical explanation for object x; teleologischeLeitfaden x whether he uses the
+  question what the parts serve for as a guiding thread; heuristisch says whether this
+  guiding thread is used only heuristically, not as an assertion about nature in itself.
+-/
+structure InquiryPolicy where
+  mechanischeSuche : Nat → Bool
+  teleologischeLeitfaden : Nat → Bool
+  heuristisch : Bool
 
-def ConstitutiverWiderstreit (a b : ConstitutiveClaim) : Prop := a.maxim ≠ b.maxim
+/-- Die mechanische Maxime als regulative. / The mechanical maxim as regulative. -/
+def MechanismusMaxim : RegulativeMaxim := ⟨.mechanism⟩
 
-theorem mechanismus_und_teleologie_constitutiv_widerstreiten :
-    ConstitutiverWiderstreit ⟨.mechanism⟩ ⟨.teleologie⟩ := by
+/-- Die teleologische Maxime als regulative. / The teleological maxim as regulative. -/
+def TeleologieMaxim : RegulativeMaxim := ⟨.teleologie⟩
+
+/--
+  Was es heißt, daß eine Politik eine regulative Maxime über einem Bereich erfüllt.
+  Die mechanische Maxime verlangt: überall, wo ein Causalgesetz gefunden ist, wird die
+  mechanische Erklärung gesucht. Die teleologische Maxime verlangt: bei jedem organisirten
+  Gegenstande wird die Frage, wozu die Theile dienen, als Leitfaden gebraucht, und zwar
+  nur heuristisch.
+  ---
+  What it means for a policy to satisfy a regulative maxim over a domain. The mechanical
+  maxim requires: wherever a causal law is found, the mechanical explanation is sought.
+  The teleological maxim requires: for every organized object, the question what the parts
+  serve for is used as a guiding thread, and only heuristically.
+-/
+def SatisfiesMaxim (m : InquiryPolicy) (d : InquiryDomain) (x : RegulativeMaxim) : Prop :=
+  match x.maxim with
+  | .mechanism =>
+      ∀ i : Fin d.gegenstaende, d.causalgesetzGefunden i = true → m.mechanischeSuche i.val = true
+  | .teleologie =>
+      m.heuristisch = true ∧
+      ∀ i : Fin d.gegenstaende, d.organisirt i = true → m.teleologischeLeitfaden i.val = true
+
+/--
+  Constitutive Behauptung: jedes Naturproduct ist nur mechanisch. Sie sagt, wie die
+  Natur an sich sei.
+  ---
+  Constitutive claim: every natural product is only mechanical. It says how nature is
+  in itself.
+-/
+def ConstitutiveAllMechanical (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) : Prop :=
+  ∀ i : Fin d.gegenstaende, mechanisch i = true
+
+/--
+  Constitutive Behauptung: einiges Naturproduct ist nicht mechanisch.
+  ---
+  Constitutive claim: some natural product is not mechanical.
+-/
+def ConstitutiveNonMechanical (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) : Prop :=
+  ∃ i : Fin d.gegenstaende, mechanisch i = false
+
+/--
+  Die beiden constitutiven Behauptungen sind unverträglich: kein Bereich und keine
+  Bestimmung, was mechanisch sei, erfüllt beide zugleich.
+  ---
+  The two constitutive claims are incompatible: no domain and no determination of what
+  is mechanical satisfies both at once.
+-/
+theorem constitutive_all_und_non_mechanical_unvertraeglich
+    (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) :
+    ¬ (ConstitutiveAllMechanical d mechanisch ∧ ConstitutiveNonMechanical d mechanisch) := by
   intro h
-  exact Maxim.noConfusion h
+  obtain ⟨hall, i, hi⟩ := h
+  have := hall i
+  rw [this] at hi
+  exact Bool.noConfusion hi
 
-def RegulativVereinbar (_a _b : RegulativeMaxim) : Prop := True
+/--
+  Gemeinsames regulatives Modell: eine Politik, die für jeden Gegenstand die mechanische
+  Erklärung sucht und bei jedem Gegenstand die Frage, wozu die Theile dienen, als
+  heuristischen Leitfaden gebraucht, um neue mechanische Wege zu finden.
+  ---
+  Joint regulative model: a policy that seeks the mechanical explanation for every object
+  and uses, for every object, the question what the parts serve for as a heuristic guiding
+  thread in order to find new mechanical pathways.
+-/
+def JointRegulativeModel : InquiryPolicy :=
+  { mechanischeSuche := fun _ => true
+    teleologischeLeitfaden := fun _ => true
+    heuristisch := true }
+
+/-- Ein Bereich mit drei Gegenständen, zwei organisirten, bei zweien ein Causalgesetz gefunden. -/
+def bereich : InquiryDomain :=
+  { gegenstaende := 3
+    organisirt := fun i => i.val != 0
+    causalgesetzGefunden := fun i => i.val != 2 }
+
+theorem joint_model_erfuellt_mechanismus (d : InquiryDomain) :
+    SatisfiesMaxim JointRegulativeModel d MechanismusMaxim := by
+  intro i _
+  rfl
+
+theorem joint_model_erfuellt_teleologie (d : InquiryDomain) :
+    SatisfiesMaxim JointRegulativeModel d TeleologieMaxim := by
+  refine ⟨rfl, ?_⟩
+  intro i _
+  rfl
+
+/--
+  Vereinbarkeit der regulativen Maximen, modelltheoretisch: es giebt eine Politik, die
+  über jedem Bereich beide regulativen Maximen zugleich erfüllt.
+  ---
+  Compatibility of the regulative maxims, model-theoretically: there is a policy that
+  satisfies both regulative maxims at once over every domain.
+-/
+def RegulativVereinbar (a b : RegulativeMaxim) : Prop :=
+  ∃ m : InquiryPolicy, ∀ d : InquiryDomain, SatisfiesMaxim m d a ∧ SatisfiesMaxim m d b
 
 theorem mechanismus_und_teleologie_regulativ_vereinbar :
-    RegulativVereinbar ⟨.mechanism⟩ ⟨.teleologie⟩ := trivial
+    RegulativVereinbar MechanismusMaxim TeleologieMaxim :=
+  ⟨JointRegulativeModel, fun d => ⟨joint_model_erfuellt_mechanismus d, joint_model_erfuellt_teleologie d⟩⟩
+
+/--
+  Die Vereinbarkeit ist nicht leer: es giebt auch Politiken, die eine der Maximen nicht
+  erfüllen. Eine Politik, die nie mechanisch sucht, erfüllt die mechanische Maxime über
+  bereich nicht; eine Politik, die den Leitfaden constitutiv gebraucht, erfüllt die
+  teleologische Maxime nicht.
+  ---
+  The compatibility is not empty: there are also policies that fail one of the maxims.
+  A policy that never searches mechanically does not satisfy the mechanical maxim over
+  bereich; a policy that uses the guiding thread constitutively does not satisfy the
+  teleological maxim.
+-/
+def nieMechanisch : InquiryPolicy :=
+  { mechanischeSuche := fun _ => false, teleologischeLeitfaden := fun _ => true, heuristisch := true }
+
+theorem nieMechanisch_erfuellt_mechanismus_nicht :
+    ¬ SatisfiesMaxim nieMechanisch bereich MechanismusMaxim := by
+  intro h
+  have := h ⟨1, by decide⟩ rfl
+  exact Bool.noConfusion this
+
+def constitutiverLeitfaden : InquiryPolicy :=
+  { mechanischeSuche := fun _ => true, teleologischeLeitfaden := fun _ => true, heuristisch := false }
+
+theorem constitutiver_leitfaden_erfuellt_teleologie_nicht (d : InquiryDomain) :
+    ¬ SatisfiesMaxim constitutiverLeitfaden d TeleologieMaxim := by
+  intro h
+  exact Bool.noConfusion h.1
+
+/--
+  Der Unterschied: constitutiv genommen, sind die beiden Behauptungen über die Natur an
+  sich unverträglich; regulativ genommen, als Regeln der Nachforschung, werden beide von
+  einer einzigen Politik erfüllt. Die Vereinbarkeit ist damit durch ein Modell gezeigt,
+  nicht durch die Setzung True. Sie ist eine Vereinbarkeit von Verfahren, keine Aussage
+  darüber, wie organisirte Wesen entstanden sind.
+  ---
+  The difference: taken constitutively, the two claims about nature in itself are
+  incompatible; taken regulatively, as rules of inquiry, both are satisfied by a single
+  policy. Compatibility is thus shown by a model, not by setting True. It is a
+  compatibility of procedures, not a statement about how organized beings arose.
+-/
+theorem antinomie_constitutiv_unvertraeglich_regulativ_vereinbar
+    (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) :
+    ¬ (ConstitutiveAllMechanical d mechanisch ∧ ConstitutiveNonMechanical d mechanisch) ∧
+    RegulativVereinbar MechanismusMaxim TeleologieMaxim :=
+  ⟨constitutive_all_und_non_mechanical_unvertraeglich d mechanisch,
 ```
 
-Werden Mechanism und Teleologie als constitutive Behauptungen genommen, die sagen, wie die Natur an sich sei, so widerstreiten sie einander. Werden sie als regulative Maximen genommen, die nur die Nachforschung leiten, so behaupten sie nichts, was einander ausschlösse, und sind vereinbar. Der Satz mechanismus_und_teleologie_regulativ_vereinbar ist allerdings so schwach, wie seine Definition RegulativVereinbar: diese setzt die Vereinbarkeit als True. Das ist ehrlich zu sagen. Der Satz drückt aus, daß regulative Maximen keinen Anspruch erheben, der widerstreiten könnte; er beweist nicht aus einem inhaltlichen Grunde, daß Mechanismus und Teleologie in der Forschung zusammen bestehen können. Der eigentliche Gedanke Kants ist, daß der Begriff eines Naturzwecks „ein regulativer Begriff für die reflectirende Urtheilskraft“ ist (AA V 375:40–41, L8862–8863), und daß die Teleologie, constitutiv gebraucht, nicht mehr der reflectirenden Urtheilskraft angehörte (AA V 360:36–361:05, L8287–8293).
+Ein Bereich der Nachforschung (`InquiryDomain`) besteht aus Gegenständen, von denen einige als organisirt gelten und für einige schon ein Causalgesetz gefunden ist. Eine Nachforschungspolitik (`InquiryPolicy`) sagt, wie ein Forschender verfährt: ob er für einen Gegenstand eine mechanische Erklärung sucht (`mechanischeSuche`), ob er die Frage, wozu die Theile dienen, als Leitfaden gebraucht (`teleologischeLeitfaden`), und ob er diesen Leitfaden nur heuristisch gebraucht (`heuristisch`). `SatisfiesMaxim` bestimmt, wann eine Politik eine regulative Maxime über einem Bereich erfüllt: Die mechanische Maxime ist erfüllt, wenn überall, wo ein Causalgesetz gefunden ist, die mechanische Erklärung gesucht wird; die teleologische Maxime ist erfüllt, wenn bei jedem organisirten Gegenstande die Frage nach dem Wozu als Leitfaden gebraucht wird, und zwar nur heuristisch.
+
+Das gemeinsame Modell `JointRegulativeModel` sucht für jeden Gegenstand die mechanische Erklärung und gebraucht bei jedem die Frage nach dem Wozu als heuristischen Leitfaden. `joint_model_erfuellt_mechanismus` und `joint_model_erfuellt_teleologie` zeigen, daß es über jedem Bereich beide Maximen erfüllt. Daraus folgt `mechanismus_und_teleologie_regulativ_vereinbar`: Es giebt eine Politik, die beide regulativen Maximen zugleich erfüllt, nämlich `∃ m : InquiryPolicy, ∀ d : InquiryDomain, …`. Die Vereinbarkeit ist also durch einen Zeugen bewiesen und nicht mehr durch die Setzung `True`.
+
+Damit die Erfüllung nicht leer ist, werden zwei Politiken angegeben, die scheitern. `nieMechanisch` sucht nie eine mechanische Erklärung und erfüllt die mechanische Maxime über `bereich` nicht (`nieMechanisch_erfuellt_mechanismus_nicht`). `constitutiverLeitfaden` gebraucht den Leitfaden nicht heuristisch, sondern als Behauptung über die Sache, und erfüllt die teleologische Maxime nicht (`constitutiver_leitfaden_erfuellt_teleologie_nicht`). Die Bedingung, daß der Leitfaden heuristisch bleiben muß, ist also keine Zierde: Sobald er constitutiv gebraucht wird, ist die regulative teleologische Maxime verlassen.
+
+Dagegen sind die constitutiven Behauptungen unverträglich. `ConstitutiveAllMechanical` sagt: jedes Naturproduct ist nur mechanisch. `ConstitutiveNonMechanical` sagt: einiges Naturproduct ist nicht mechanisch. `constitutive_all_und_non_mechanical_unvertraeglich` beweist, daß kein Bereich und keine Bestimmung, was mechanisch sei, beide zugleich erfüllt. Der Satz `antinomie_constitutiv_unvertraeglich_regulativ_vereinbar` stellt beides nebeneinander: constitutiv genommen unverträglich, regulativ genommen durch ein gemeinsames Modell vereinbar. Der ältere Satz `mechanismus_und_teleologie_constitutiv_widerstreiten` bleibt stehen; er sagt nur, daß die beiden Maximen verschieden sind, und ist darum schwächer als der neue Unverträglichkeitssatz.
+
+Die Grenze zwischen logischer Vereinbarkeit und empirischer Biologie bleibt dabei gewahrt. Das Modell zeigt, daß zwei Verfahren der Nachforschung von einem Forschenden zugleich befolgt werden können, ohne einander zu widersprechen. Es zeigt nicht, daß organisirte Wesen mechanisch entstanden sind, und nicht, daß die Frage nach dem Wozu in der Biologie fruchtbar ist. Das ist eine Frage der Erfahrung und der Geschichte der Wissenschaft, die in § 8 mit Darwin, Clausius und Boltzmann an den Quellen erörtert wird. Daß Mechanism und Teleologie hier als Suche nach Causalgesetzen und als heuristische Frage nach dem Wozu gefaßt sind, ist eine Brücke (R5); sie steht offen da und kann bestritten werden. Der Gedanke Kants bleibt, daß der Begriff eines Naturzwecks „ein regulativer Begriff für die reflectirende Urtheilskraft“ ist (AA V 375:40–41, L8862–8863).
 
 Der Sprung zur Physikotheologie wird durch eine Brücke gesperrt:
 
@@ -133,19 +300,25 @@ Die Brücke SchlussErlaubt sagt: ein Schluß von einer Maxime auf eine constitut
 
 Die Logik ist auch hier die spätere. Die Quantoren über endliche Bereiche von Theilen (Fin) und die Entscheidung durch Fallunterscheidung gehören zur Logik nach Frege (R3).
 
-Zu dieser späteren Logik ist noch ein Unterschied zu bemerken, der die teleologische Urtheilskraft betrifft. Frege sagt von der Zahl: „Jede einzelne Zahl ist ein selbständiger Gegenstand.“ (`logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt`, L2802). Ein Gegenstand, der durch die Verhältnisse eines Systems bestimmt ist, und ein Naturzweck, dessen Theile wechselseitig Ursache und Wirkung ihrer Form sind, sind nicht dasselbe. Der Begriff eines Naturzwecks ist „ein regulativer Begriff für die reflectirende Urtheilskraft“ (AA V 375:40–41, L8862–8863): er wird nicht aus Axiomen abgeleitet, sondern bei der Nachforschung an das Besondere herangetragen, zu dem das Allgemeine noch fehlt. Russell beschreibt die formale Strenge so: "Thus the absence of all mention of particular things or properties in logic or pure mathematics is a necessary result of the fact that this study is, as we say," "purely formal." (Russell, *Introduction to Mathematical Philosophy*, 1919, `logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt`, L1427; eigene Übersetzung: So ist das gänzliche Fehlen jeder Erwähnung besonderer Dinge oder Eigenschaften in der Logik oder reinen Mathematik eine nothwendige Folge davon, daß diese Wissenschaft, wie wir sagen, rein formal ist.) Eben darum kann ein formales System die Frage nicht beantworten, ob ein gegebenes organisirtes Wesen als Naturzweck zu betrachten sei; es kann nur prüfen, ob aus den gesetzten Brücken folgt, was behauptet wird. Daß mechanismus_und_teleologie_regulativ_vereinbar nur so viel sagt, wie RegulativVereinbar voraussetzt, ist ein Beispiel dafür.
+Zu dieser späteren Logik ist noch ein Unterschied zu bemerken, der die teleologische Urtheilskraft betrifft. Frege sagt von der Zahl: „Jede einzelne Zahl ist ein selbständiger Gegenstand.“ (`logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt`, L2802). Ein Gegenstand, der durch die Verhältnisse eines Systems bestimmt ist, und ein Naturzweck, dessen Theile wechselseitig Ursache und Wirkung ihrer Form sind, sind nicht dasselbe. Der Begriff eines Naturzwecks ist „ein regulativer Begriff für die reflectirende Urtheilskraft“ (AA V 375:40–41, L8862–8863): er wird nicht aus Axiomen abgeleitet, sondern bei der Nachforschung an das Besondere herangetragen, zu dem das Allgemeine noch fehlt. Russell beschreibt die formale Strenge so: "Thus the absence of all mention of particular things or properties in logic or pure mathematics is a necessary result of the fact that this study is, as we say," "purely formal." (Russell, *Introduction to Mathematical Philosophy*, 1919, `logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt`, L1427; eigene Übersetzung: So ist das gänzliche Fehlen jeder Erwähnung besonderer Dinge oder Eigenschaften in der Logik oder reinen Mathematik eine nothwendige Folge davon, daß diese Wissenschaft, wie wir sagen, rein formal ist.) Eben darum kann ein formales System die Frage nicht beantworten, ob ein gegebenes organisirtes Wesen als Naturzweck zu betrachten sei; es kann nur prüfen, ob aus den gesetzten Brücken folgt, was behauptet wird. Daß die frühere Fassung von mechanismus_und_teleologie_regulativ_vereinbar nur so viel sagte, wie die Setzung `True` vorgab, war ein Beispiel dafür; die neue Fassung sagt mehr, weil sie einen Zeugen angiebt, aber auch sie sagt nichts darüber, wie die Natur beschaffen ist.
 
 ## § 8. Anmerkung über neuere Begriffe der Zeit: tiefe Entwicklungszeit, Zeitpfeil und Selbstorganisation
 
-Kant hielt es für ungereimt, „zu hoffen, daß noch etwa dereinst ein Newton aufstehen könne, der auch nur die Erzeugung eines Grashalms nach Naturgesetzen, die keine Absicht geordnet hat, begreiflich machen werde“ (AA V 400:17–19, L9873–9876). Diese Annahme ist durch die spätere Naturforschung erschüttert worden. Die Entwicklungslehre erklärt die Entstehung zweckmäßig gebauter Lebewesen durch Abänderung und Auswahl über sehr lange, geologische Zeiträume; was wie Absicht aussieht, kann das Ergebniß einer Geschichte sein, in der kein Entwurf vorlag. Die Zeit, die dafür nöthig ist, ist weit länger als die Zeiträume, die man 1790 der Erde zuschrieb. Dazu kommt die Thermodynamik: sie kennt einen Zeitpfeil, nach welchem abgeschlossene Vorgänge einem Ausgleich zustreben; und sie beschreibt offene Systeme, die fern vom Gleichgewicht gehalten werden und dabei geordnete Formen bilden. Ein Lebewesen ist ein solches offenes System; es erhält seine Form, indem es Stoff und Energie mit seiner Umgebung austauscht.
+Kant hielt es für ungereimt, „zu hoffen, daß noch etwa dereinst ein Newton aufstehen könne, der auch nur die Erzeugung eines Grashalms nach Naturgesetzen, die keine Absicht geordnet hat, begreiflich machen werde“ (AA V 400:17–19, L9873–9876). Diese Annahme ist durch die spätere Naturforschung erschüttert worden, und deren Schriften liegen nun auf der Arbeitsplatte.
 
-Diese Lehren werden hier nicht angeführt, weil ihre Schriften nicht auf der Arbeitsplatte liegen; sie sind NOT YET FETCHED und werden nur nach ihrem allgemein bekannten Inhalt genannt. Dem Inhalt nach aber ist zu sagen: die Annahme, daß kein Newton des Grashalms kommen könne, ist nicht mehr zu halten, soweit sie die mechanische Erklärbarkeit organisirter Formen betrifft. Kant selbst hatte die Thür offen gelassen: daß in der Natur kein hinreichender Grund der Möglichkeit organisirter Wesen ohne Absicht verborgen liegen könne, wäre „von uns zu vermessen geurtheilt“ (AA V 400:25, L9882). Die spätere Forschung hat diesen Vorbehalt bestätigt, nicht die dreiste Verneinung.
+Charles Darwin schreibt 1859 in *On the Origin of Species*: "This preservation of favourable variations and the rejection of injurious variations, I call Natural Selection." (`biology/darwin-1859-origin-of-species-1st-ed-en-pg1228.txt`, L2672–2674; eigene Übersetzung: Diese Erhaltung günstiger Abweichungen und die Verwerfung schädlicher Abweichungen nenne ich natürliche Auswahl). In der sechsten Auflage von 1872 lautet die Stelle: "This preservation of favourable individual differences and variations, and the destruction of those which are injurious, I have called Natural Selection, or the Survival of the Fittest." (`biology/darwin-1872-origin-of-species-6th-ed-en-pg2009.txt`, L3300–3303; eigene Übersetzung: Diese Erhaltung günstiger individueller Unterschiede und Abweichungen und die Zerstörung derjenigen, welche schädlich sind, habe ich natürliche Auswahl oder das Überleben des Passendsten genannt). Die Abstammung mit Abänderung faßt er so zusammen: "Therefore I cannot doubt that the theory of descent with modification embraces all the members of the same class." (`biology/darwin-1859-origin-of-species-1st-ed-en-pg1228.txt`, L14424–14426; eigene Übersetzung: Darum kann ich nicht zweifeln, daß die Lehre von der Abstammung mit Abänderung alle Glieder derselben Klasse umfaßt). Für die Zeit, die dieser Vorgang braucht, sagt er: "What an infinite number of generations, which the mind cannot grasp, must have succeeded each other in the long roll of years!" (ebenda, L8715–8717; eigene Übersetzung: Welche unendliche Zahl von Geschlechtern, die der Geist nicht fassen kann, muß in der langen Reihe der Jahre auf einander gefolgt sein!), und vom Auge: "Let this process go on for millions on millions of years;" (ebenda, L5845–5846; eigene Übersetzung: Man lasse diesen Vorgang Millionen und aber Millionen Jahre fortgehen;). Damit ist gerade das gegeben, was der Satz vom Grashalm ausschloß: eine Erklärung zweckmäßig gebauter Lebewesen aus Naturgesetzen, die keine Absicht geordnet hat, durch Abänderung und Auswahl über geologische Zeiträume. Was wie Absicht aussieht, kann das Ergebniß einer Geschichte sein, in der kein Entwurf vorlag.
 
-Von dieser tiefen Zeit der Entwickelung ist die Zeit der Relativitätstheorie zu unterscheiden, deren Schriften nun auf der Arbeitsplatte liegen. Minkowski beginnt seinen Vortrag: „Von Stund′ an sollen Raum für sich und Zeit für sich völlig zu Schatten herabsinken“ (Minkowski, *Raum und Zeit*, 1908, `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt`, L47). In der englischen Übersetzung von Saha und Bose (1920) lautet der Satz: "Henceforth, the old conception of space for itself, and time for itself shall reduce to a mere shadow, and some sort of union of the two will be found consistent with facts." (`spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt`, L4913–4915). Diese Vereinigung betrifft die Ordnung der physikalischen Vorgänge nach Ort und Zeit und die Abhängigkeit der Zeitmessung vom Bewegungszustande. Sie ist nicht die Zeit, in der sich Arten abändern, und nicht der Zeitpfeil, nach welchem Vorgänge einem Ausgleich zustreben. Die Schriften Darwins zur Entwickelungslehre und die Schriften der neueren Thermodynamik, auch derjenigen fern vom Gleichgewicht, sind weiterhin NOT YET FETCHED; was oben von Entwickelung, Auswahl und offenen Systemen gesagt ist, bleibt darum ohne Anführung und nur nach dem allgemein bekannten Inhalt genannt. Für die teleologische Urtheilskraft folgt daraus nur so viel: welche Ordnung der Zeit die Physik annimmt, ändert nichts daran, daß der Begriff eines Naturzwecks regulativ ist und nicht constitutiv gebraucht werden darf.
+Dazu kommt die Thermodynamik, die der Zeit eine Richtung giebt. Rudolf Clausius führt den Namen ein: "I propose to call the magnitude S the entropy of the body," (`physics/clausius-1867-mechanical-theory-of-heat-hirst-en-ia-ocr.txt`, L21034–21035; eigene Übersetzung: Ich schlage vor, die Größe S die Entropie des Körpers zu nennen,). Die beiden Hauptsätze, auf das Weltall angewandt, lauten bei ihm: "1. The energy of the universe is constant." (ebenda, L21494) und "2. The entropy of the universe tends to a maximum." (ebenda, L21496; eigene Übersetzung: 1. Die Energie des Weltalls ist unveränderlich. 2. Die Entropie des Weltalls strebt einem Maximum zu). Daraus folgt eine Richtung: "the entire condition of the universe must always continue to change in that first direction, and the universe must consequently approach incessantly a limiting condition." (ebenda, L21426–21428; eigene Übersetzung: so muß der ganze Zustand des Weltalls sich immerfort in jener ersten Richtung ändern, und das Weltall muß sich folglich unaufhörlich einem Grenzzustande nähern).
+
+Ludwig Boltzmann bemerkt, daß die Mechanik selbst keine Richtung der Zeit kennt: „Die Grundgleichungen der Mechanik ändern ihre Form nicht im mindesten,“ (`physics/boltzmann-1905-populaere-schriften-de-ia-ocr.txt`, L17947–17948); dennoch: „Nun bemerken wir aber schon im gewöhnlichen Leben, daß Zukunft und Vergangenheit keineswegs sich so vollkommen decken, wie die Richtung nach rechts und die nach links, daß vielmehr beide deutlich voneinander verschieden sind.“ (ebenda, L17952–17956). Der zweite Hauptsatz bestimmt diese Richtung durch die Entropie, von der gilt, daß „jede Zustandsänderung nur in dem Sinne vor sich gehen kann, welcher ein Wachstum dieser Funktion bedingt,“ (ebenda, L17971–17972). Statistisch gedeutet: „In der Natur wird immer die Tendenz des Ueberganges von unwahrscheinlicheren zu wahrscheinlicheren Zuständen“ (`physics/boltzmann-1896-vorlesungen-ueber-gastheorie-teil1-de-dta.txt`, L2841–2842), und in den *Populären Schriften*: „Alle Veränderungen, wobei die Entropie größer wird, werden, wie sich Clausius ausdrückt, von selbst vor sich gehen.“ (`physics/boltzmann-1905-populaere-schriften-de-ia-ocr.txt`, L2105–2106). Der Zeitpfeil ist also kein Grundgesetz der Bewegung, sondern eine Aussage über den Übergang vom Unwahrscheinlicheren zum Wahrscheinlicheren. Ein Lebewesen erhält seine Form, indem es Stoff und Energie mit seiner Umgebung austauscht; die Thermodynamik offener Systeme fern vom Gleichgewicht, die dies beschreibt, ist aber weiterhin NOT YET FETCHED und wird hier nicht angeführt.
+
+Dem Inhalt nach ist zu sagen: die Annahme, daß kein Newton des Grashalms kommen könne, ist nicht mehr zu halten, soweit sie die mechanische Erklärbarkeit organisirter Formen betrifft. Kant selbst hatte die Thür offen gelassen: daß in der Natur kein hinreichender Grund der Möglichkeit organisirter Wesen ohne Absicht verborgen liegen könne, wäre „von uns zu vermessen geurtheilt“ (AA V 400:25, L9882). Die spätere Forschung hat diesen Vorbehalt bestätigt, nicht die dreiste Verneinung. Doch folgt daraus nicht, daß die teleologische Betrachtung überflüssig geworden sei; sie bleibt als Leitfaden der Nachforschung, wie § 7 es modelltheoretisch darstellt.
+
+Von dieser tiefen Zeit der Entwickelung und vom Zeitpfeil der Thermodynamik ist die Zeit der Relativitätstheorie zu unterscheiden. Minkowski beginnt seinen Vortrag: „Von Stund′ an sollen Raum für sich und Zeit für sich völlig zu Schatten herabsinken“ (Minkowski, *Raum und Zeit*, 1908, `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt`, L47). In der englischen Übersetzung von Saha und Bose (1920) lautet der Satz: "Henceforth, the old conception of space for itself, and time for itself shall reduce to a mere shadow, and some sort of union of the two will be found consistent with facts." (`spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt`, L4913–4915). Diese Vereinigung betrifft die Ordnung der physikalischen Vorgänge nach Ort und Zeit und die Abhängigkeit der Zeitmessung vom Bewegungszustande. Sie ist weder die Zeit, in der sich Arten abändern, noch der Zeitpfeil der Entropie. Die neuere Kosmologie zu Ausdehnung und Horizonten des Weltalls bleibt NOT YET FETCHED. Für die teleologische Urtheilskraft folgt daraus nur so viel: welche Ordnung der Zeit die Physik annimmt, ändert nichts daran, daß der Begriff eines Naturzwecks regulativ ist und nicht constitutiv gebraucht werden darf.
 
 Was bleibt, ist der methodische Unterschied. Eine functionale Erklärung, die fragt, wozu ein Organ dient, und eine Betrachtung, die ein System so untersucht, als ob es zweckmäßig wäre, leiten die Nachforschung. Sie sind darum nicht dasselbe wie die Behauptung, die Natur habe Zwecke. Auch wer die Entstehung des Auges durch Auswahl erklärt, kann fragen, wozu das Auge dient, ohne damit eine Absicht in der Natur zu behaupten. Das Regulative bleibt vom Constitutiven geschieden, auch wenn die mechanische Erklärung weiter reicht, als Kant 1790 für möglich hielt. Für künstliche Systeme gilt dasselbe: daß ein System durch Optimirung entstanden ist, erklärt seine Entstehung mechanisch; es macht die Rede von seinen Zielen weder zu einem Beweis innerer Zweckmäßigkeit noch zu einem bloßen Unsinn, sondern läßt sie als Heuristik stehen, deren Nutzen zu prüfen ist.
 
-Endlich ist die eigene Verfehlung nicht zu verschweigen. In *Über den Gebrauch teleologischer Principien in der Philosophie* (1788) habe ich die teleologische Betrachtung auf die Menschenracen angewandt und ursprüngliche Anlagen angenommen, die die Unterschiede vorausbestimmen sollten (AA VIII 165:37–166:03, L294–298), gegen Forsters Einwürfe (AA VIII 160:37, L115). Das war ein constitutiver Gebrauch eines leitenden Gedankens: aus einem Princip der Betrachtung wurde eine Ordnung der Menschen gemacht. Die Entwicklungslehre, die den Newton des Grashalms gebracht hat, hat auch dieser Eintheilung den Boden entzogen; aber sie mußte nicht erst kommen, damit der Fehler sichtbar würde, denn Forster und Herder haben schon damals widersprochen (N3/Hu3). Die Lehre, daß ein regulatives Princip nicht constitutiv gebraucht werden darf, ist also nicht nur gegen heutige technische Teleologien gerichtet, sondern zuerst gegen meinen eigenen Gebrauch von 1788.
+Endlich ist die eigene Verfehlung nicht zu verschweigen. In *Über den Gebrauch teleologischer Principien in der Philosophie* (1788) habe ich die teleologische Betrachtung auf die Menschenracen angewandt und ursprüngliche Anlagen angenommen, die die Unterschiede vorausbestimmen sollten (AA VIII 165:37–166:03, L294–298), gegen Forsters Einwürfe (AA VIII 160:37, L115). Das war ein constitutiver Gebrauch eines leitenden Gedankens: aus einem Princip der Betrachtung wurde eine Ordnung der Menschen gemacht. Die Entwicklungslehre, die den Newton des Grashalms gebracht hat, hat auch dieser Eintheilung den Boden entzogen; aber sie mußte nicht erst kommen, damit der Fehler sichtbar würde, denn Forster und Herder haben schon damals widersprochen (N3/Hu3). Forster fragte 1786: „Wer iſt vermoͤgend, den Stammbaum auch nur einer einzigen Varielaͤt bis zu ihrer Gattung hinauf darzulegen“ (`critics/forster-1786-noch-etwas-ueber-die-menschenracen-de-saemmtl-schriften-bd4-1843-ia-ocr.txt`, L656–658), und Herder schrieb im Siebenten Buch der *Ideen*: „Kurz, weder vier oder fuͤnf Racen, noch ausſchließende Varietäten giebr es auf der Erde.“ (`critics/herder-1785-ideen-zur-philosophie-der-geschichte-der-menschheit-teil2-1794-de-ia-ocr.txt`, L3384–3386), und: „aber wohl der Amerikaner, der Neger. Ihn alſo ſollt du nicht unterdruͤcken, nicht morden, nicht ſtehlen: denn er iſt ein Menſch, wie du biſt;“ (ebenda, L3345–3348). Die Stellen sind in § 5 vollständig angeführt. Die Lehre, daß ein regulatives Princip nicht constitutiv gebraucht werden darf, ist also nicht nur gegen heutige technische Teleologien gerichtet, sondern zuerst gegen meinen eigenen Gebrauch von 1788.
 
 ---
 
@@ -197,6 +370,10 @@ The essay defends the doctrine of the human races that Kant had presented in 177
 
 This application is not defended here as fact. That a guiding principle may be necessary for observation is a methodological remark; that this principle yields a ranking or an original determination of groups of human beings does not follow from it. Forster and Herder objected during Kant's lifetime; the excuse that everyone thought so then is therefore not admissible (N3/Hu3). For the question of artificial systems this is not merely a historical note: whoever turns a guiding principle of consideration — for instance the assumption that a system has goals — into a determination of the object repeats, in another form, the error of using a regulative principle constitutively.
 
+The objections themselves now lie before us in their wording, and they shall not be heard merely from my own report of 1788. Georg Forster writes in 1786 in the Teutscher Merkur, headed in this edition of 1843 „Etwas über die Menſchenracen.“ (`critics/forster-1786-noch-etwas-ueber-die-menschenracen-de-saemmtl-schriften-bd4-1843-ia-ocr.txt`, L3; own translation: "Something on the human races"): „Ich habe daher die beiden lehrreichen Abhandlungen des vortrefflichen Herrn Profeſſors Kant im November 1785, und im Januar 1786, Ihrer Monatsſchrift, mit doppeltem Vergnuͤgen geleſen;“ (ibid., L56–59; own translation: I have therefore read the two instructive treatises of the excellent Professor Kant in the November 1785 and January 1786 issues of your monthly, with double pleasure). Against a natural history that judges by generation and descent he objects: „Allein in dieſem Sinne duͤrfte die Naturgeſchichte wol nur eine Wiſſenſchaft fuͤr Goͤtter und nicht fuͤr Menſchen ſein.“ (ibid., L655–656; own translation: But in this sense natural history would probably be only a science for gods and not for human beings), and he asks: „Wer iſt vermoͤgend, den Stammbaum auch nur einer einzigen Varielaͤt bis zu ihrer Gattung hinauf darzulegen“ (ibid., L656–658; `Varielaͤt` stands thus in the scan for `Varietät`; own translation: Who is able to lay out the family tree of even a single variety up to its species). That the difference between human beings is not a difference of species he says plainly: „Die Abweichung iſt ſehr gering: die beiden Menſchen, der ſchwarze und der weiße, ſtehen ganz nahe neben einander;“ (ibid., L590–591; own translation: The deviation is very slight: the two human beings, the black and the white, stand quite close beside one another).
+
+Johann Gottfried Herder writes in the Seventh Book of the *Ideen zur Philosophie der Geschichte der Menschheit* (1785; here the edition of 1794): „vier oder fuͤnf Abtheilungen deſſelben, die urſpruͤnglich nach Gegenden oder gar nach Farben gemacht waren, Kacen zu nennen gewaget, ich ſehe keine Urſache dieſer Benennung.“ (`critics/herder-1785-ideen-zur-philosophie-der-geschichte-der-menschheit-teil2-1794-de-ia-ocr.txt`, L3356–3360; `Kacen` stands thus in the scan for `Racen`; own translation: some have ventured to call four or five divisions of it, which were originally made according to regions or even according to colours, races; I see no reason for this designation). And further: „Kurz, weder vier oder fuͤnf Racen, noch ausſchließende Varietäten giebr es auf der Erde.“ (ibid., L3384–3386; `giebr` stands thus in the scan for `giebt`; own translation: In short, there are on the earth neither four or five races, nor exclusive varieties). He draws the moral conclusion without reserve: „aber wohl der Amerikaner, der Neger. Ihn alſo ſollt du nicht unterdruͤcken, nicht morden, nicht ſtehlen: denn er iſt ein Menſch, wie du biſt;“ (ibid., L3345–3348; own translation: but indeed the American, the Negro. Him, therefore, thou shalt not oppress, not murder, not rob: for he is a human being, as thou art). Thus it is proved from the sources themselves that the contradiction was present during my lifetime (N3/Hu3). The scan errors of the transcriptions are reproduced here unchanged; they do not alter the sense of the passages.
+
 ## § 6. Test of failure for teleological judgment
 
 The thesis of this part reads: *By the standard of the third Critique, an artificial system is a machine with moving, not formative, power; the attribution of goals, agency, or a purpose of alignment is at most a regulative heuristic and never a constitutive proof of inner purposiveness.*
@@ -239,29 +416,192 @@ The file contains two models. The watch uhr has three wheels, none of which prod
 
 The antinomy is represented by the difference of use:
 
+The earlier version of this passage set the compatibility of the regulative maxims to `True`. This was honestly noted as a weakness; it proved nothing, because any claim whatever that is set to `True` holds. Compatibility is now determined model-theoretically: it is stated what it means for an inquiry to satisfy a regulative maxim, and a single inquiry is exhibited that satisfies both maxims at once. The code follows the file line for line:
+
 ```lean
-inductive Maxim where
-  | mechanism
-  | teleologie
+-/
+structure InquiryDomain where
+  gegenstaende : Nat
+  organisirt : Fin gegenstaende → Bool
+  causalgesetzGefunden : Fin gegenstaende → Bool
 
-inductive Gebrauch where
-  | constitutiv
-  | regulativ
+/--
+  Eine Nachforschungspolitik: wie ein Forschender verfährt. mechanischeSuche x sagt, ob er
+  für den Gegenstand x eine mechanische Erklärung sucht; teleologischeLeitfaden x, ob er
+  die Frage, wozu die Theile dienen, als Leitfaden gebraucht; heuristisch sagt, ob dieser
+  Leitfaden nur heuristisch, nicht als Behauptung über die Natur an sich, gebraucht wird.
+  ---
+  An inquiry policy: how an investigator proceeds. mechanischeSuche x says whether he seeks
+  a mechanical explanation for object x; teleologischeLeitfaden x whether he uses the
+  question what the parts serve for as a guiding thread; heuristisch says whether this
+  guiding thread is used only heuristically, not as an assertion about nature in itself.
+-/
+structure InquiryPolicy where
+  mechanischeSuche : Nat → Bool
+  teleologischeLeitfaden : Nat → Bool
+  heuristisch : Bool
 
-def ConstitutiverWiderstreit (a b : ConstitutiveClaim) : Prop := a.maxim ≠ b.maxim
+/-- Die mechanische Maxime als regulative. / The mechanical maxim as regulative. -/
+def MechanismusMaxim : RegulativeMaxim := ⟨.mechanism⟩
 
-theorem mechanismus_und_teleologie_constitutiv_widerstreiten :
-    ConstitutiverWiderstreit ⟨.mechanism⟩ ⟨.teleologie⟩ := by
+/-- Die teleologische Maxime als regulative. / The teleological maxim as regulative. -/
+def TeleologieMaxim : RegulativeMaxim := ⟨.teleologie⟩
+
+/--
+  Was es heißt, daß eine Politik eine regulative Maxime über einem Bereich erfüllt.
+  Die mechanische Maxime verlangt: überall, wo ein Causalgesetz gefunden ist, wird die
+  mechanische Erklärung gesucht. Die teleologische Maxime verlangt: bei jedem organisirten
+  Gegenstande wird die Frage, wozu die Theile dienen, als Leitfaden gebraucht, und zwar
+  nur heuristisch.
+  ---
+  What it means for a policy to satisfy a regulative maxim over a domain. The mechanical
+  maxim requires: wherever a causal law is found, the mechanical explanation is sought.
+  The teleological maxim requires: for every organized object, the question what the parts
+  serve for is used as a guiding thread, and only heuristically.
+-/
+def SatisfiesMaxim (m : InquiryPolicy) (d : InquiryDomain) (x : RegulativeMaxim) : Prop :=
+  match x.maxim with
+  | .mechanism =>
+      ∀ i : Fin d.gegenstaende, d.causalgesetzGefunden i = true → m.mechanischeSuche i.val = true
+  | .teleologie =>
+      m.heuristisch = true ∧
+      ∀ i : Fin d.gegenstaende, d.organisirt i = true → m.teleologischeLeitfaden i.val = true
+
+/--
+  Constitutive Behauptung: jedes Naturproduct ist nur mechanisch. Sie sagt, wie die
+  Natur an sich sei.
+  ---
+  Constitutive claim: every natural product is only mechanical. It says how nature is
+  in itself.
+-/
+def ConstitutiveAllMechanical (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) : Prop :=
+  ∀ i : Fin d.gegenstaende, mechanisch i = true
+
+/--
+  Constitutive Behauptung: einiges Naturproduct ist nicht mechanisch.
+  ---
+  Constitutive claim: some natural product is not mechanical.
+-/
+def ConstitutiveNonMechanical (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) : Prop :=
+  ∃ i : Fin d.gegenstaende, mechanisch i = false
+
+/--
+  Die beiden constitutiven Behauptungen sind unverträglich: kein Bereich und keine
+  Bestimmung, was mechanisch sei, erfüllt beide zugleich.
+  ---
+  The two constitutive claims are incompatible: no domain and no determination of what
+  is mechanical satisfies both at once.
+-/
+theorem constitutive_all_und_non_mechanical_unvertraeglich
+    (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) :
+    ¬ (ConstitutiveAllMechanical d mechanisch ∧ ConstitutiveNonMechanical d mechanisch) := by
   intro h
-  exact Maxim.noConfusion h
+  obtain ⟨hall, i, hi⟩ := h
+  have := hall i
+  rw [this] at hi
+  exact Bool.noConfusion hi
 
-def RegulativVereinbar (_a _b : RegulativeMaxim) : Prop := True
+/--
+  Gemeinsames regulatives Modell: eine Politik, die für jeden Gegenstand die mechanische
+  Erklärung sucht und bei jedem Gegenstand die Frage, wozu die Theile dienen, als
+  heuristischen Leitfaden gebraucht, um neue mechanische Wege zu finden.
+  ---
+  Joint regulative model: a policy that seeks the mechanical explanation for every object
+  and uses, for every object, the question what the parts serve for as a heuristic guiding
+  thread in order to find new mechanical pathways.
+-/
+def JointRegulativeModel : InquiryPolicy :=
+  { mechanischeSuche := fun _ => true
+    teleologischeLeitfaden := fun _ => true
+    heuristisch := true }
+
+/-- Ein Bereich mit drei Gegenständen, zwei organisirten, bei zweien ein Causalgesetz gefunden. -/
+def bereich : InquiryDomain :=
+  { gegenstaende := 3
+    organisirt := fun i => i.val != 0
+    causalgesetzGefunden := fun i => i.val != 2 }
+
+theorem joint_model_erfuellt_mechanismus (d : InquiryDomain) :
+    SatisfiesMaxim JointRegulativeModel d MechanismusMaxim := by
+  intro i _
+  rfl
+
+theorem joint_model_erfuellt_teleologie (d : InquiryDomain) :
+    SatisfiesMaxim JointRegulativeModel d TeleologieMaxim := by
+  refine ⟨rfl, ?_⟩
+  intro i _
+  rfl
+
+/--
+  Vereinbarkeit der regulativen Maximen, modelltheoretisch: es giebt eine Politik, die
+  über jedem Bereich beide regulativen Maximen zugleich erfüllt.
+  ---
+  Compatibility of the regulative maxims, model-theoretically: there is a policy that
+  satisfies both regulative maxims at once over every domain.
+-/
+def RegulativVereinbar (a b : RegulativeMaxim) : Prop :=
+  ∃ m : InquiryPolicy, ∀ d : InquiryDomain, SatisfiesMaxim m d a ∧ SatisfiesMaxim m d b
 
 theorem mechanismus_und_teleologie_regulativ_vereinbar :
-    RegulativVereinbar ⟨.mechanism⟩ ⟨.teleologie⟩ := trivial
+    RegulativVereinbar MechanismusMaxim TeleologieMaxim :=
+  ⟨JointRegulativeModel, fun d => ⟨joint_model_erfuellt_mechanismus d, joint_model_erfuellt_teleologie d⟩⟩
+
+/--
+  Die Vereinbarkeit ist nicht leer: es giebt auch Politiken, die eine der Maximen nicht
+  erfüllen. Eine Politik, die nie mechanisch sucht, erfüllt die mechanische Maxime über
+  bereich nicht; eine Politik, die den Leitfaden constitutiv gebraucht, erfüllt die
+  teleologische Maxime nicht.
+  ---
+  The compatibility is not empty: there are also policies that fail one of the maxims.
+  A policy that never searches mechanically does not satisfy the mechanical maxim over
+  bereich; a policy that uses the guiding thread constitutively does not satisfy the
+  teleological maxim.
+-/
+def nieMechanisch : InquiryPolicy :=
+  { mechanischeSuche := fun _ => false, teleologischeLeitfaden := fun _ => true, heuristisch := true }
+
+theorem nieMechanisch_erfuellt_mechanismus_nicht :
+    ¬ SatisfiesMaxim nieMechanisch bereich MechanismusMaxim := by
+  intro h
+  have := h ⟨1, by decide⟩ rfl
+  exact Bool.noConfusion this
+
+def constitutiverLeitfaden : InquiryPolicy :=
+  { mechanischeSuche := fun _ => true, teleologischeLeitfaden := fun _ => true, heuristisch := false }
+
+theorem constitutiver_leitfaden_erfuellt_teleologie_nicht (d : InquiryDomain) :
+    ¬ SatisfiesMaxim constitutiverLeitfaden d TeleologieMaxim := by
+  intro h
+  exact Bool.noConfusion h.1
+
+/--
+  Der Unterschied: constitutiv genommen, sind die beiden Behauptungen über die Natur an
+  sich unverträglich; regulativ genommen, als Regeln der Nachforschung, werden beide von
+  einer einzigen Politik erfüllt. Die Vereinbarkeit ist damit durch ein Modell gezeigt,
+  nicht durch die Setzung True. Sie ist eine Vereinbarkeit von Verfahren, keine Aussage
+  darüber, wie organisirte Wesen entstanden sind.
+  ---
+  The difference: taken constitutively, the two claims about nature in itself are
+  incompatible; taken regulatively, as rules of inquiry, both are satisfied by a single
+  policy. Compatibility is thus shown by a model, not by setting True. It is a
+  compatibility of procedures, not a statement about how organized beings arose.
+-/
+theorem antinomie_constitutiv_unvertraeglich_regulativ_vereinbar
+    (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) :
+    ¬ (ConstitutiveAllMechanical d mechanisch ∧ ConstitutiveNonMechanical d mechanisch) ∧
+    RegulativVereinbar MechanismusMaxim TeleologieMaxim :=
+  ⟨constitutive_all_und_non_mechanical_unvertraeglich d mechanisch,
 ```
 
-If mechanism and teleology are taken as constitutive claims that say how nature is in itself, they conflict. If they are taken as regulative maxims that only guide investigation, they assert nothing that could exclude one another, and they are compatible. The theorem mechanismus_und_teleologie_regulativ_vereinbar is, however, as weak as its definition RegulativVereinbar: this sets compatibility to True. This is to be said honestly. The theorem expresses that regulative maxims raise no claim that could conflict; it does not prove, on a substantive ground, that mechanism and teleology can coexist in research. Kant's real thought is that the concept of a natural purpose is "a regulative concept for the reflective Judgement" (Bernard, L8728–8729), and that teleology, used constitutively, would no longer belong to reflective judgment (own translation; AA V 360:36–361:05, L8287–8293).
+A domain of inquiry (`InquiryDomain`) consists of objects, some of which count as organized and for some of which a causal law has already been found. An inquiry policy (`InquiryPolicy`) says how an investigator proceeds: whether he seeks a mechanical explanation for an object (`mechanischeSuche`), whether he uses the question what the parts serve for as a guiding thread (`teleologischeLeitfaden`), and whether he uses this guiding thread only heuristically (`heuristisch`). `SatisfiesMaxim` determines when a policy satisfies a regulative maxim over a domain: the mechanical maxim is satisfied when, wherever a causal law is found, the mechanical explanation is sought; the teleological maxim is satisfied when, for every organized object, the question of the *Wozu* is used as a guiding thread, and only heuristically.
+
+The joint model `JointRegulativeModel` seeks the mechanical explanation for every object and uses, for every object, the question of the *Wozu* as a heuristic guiding thread. `joint_model_erfuellt_mechanismus` and `joint_model_erfuellt_teleologie` show that it satisfies both maxims over every domain. From this follows `mechanismus_und_teleologie_regulativ_vereinbar`: there is a policy that satisfies both regulative maxims at once, namely `∃ m : InquiryPolicy, ∀ d : InquiryDomain, …`. Compatibility is thus proved by a witness and no longer by setting `True`.
+
+So that satisfaction is not vacuous, two policies are exhibited that fail. `nieMechanisch` never seeks a mechanical explanation and does not satisfy the mechanical maxim over `bereich` (`nieMechanisch_erfuellt_mechanismus_nicht`). `constitutiverLeitfaden` uses the guiding thread not heuristically but as an assertion about the thing, and does not satisfy the teleological maxim (`constitutiver_leitfaden_erfuellt_teleologie_nicht`). The condition that the guiding thread must remain heuristic is therefore no ornament: as soon as it is used constitutively, the regulative teleological maxim is abandoned.
+
+By contrast, the constitutive claims are incompatible. `ConstitutiveAllMechanical` says: every natural product is only mechanical. `ConstitutiveNonMechanical` says: some natural product is not mechanical. `constitutive_all_und_non_mechanical_unvertraeglich` proves that no domain and no determination of what is mechanical satisfies both at once. The theorem `antinomie_constitutiv_unvertraeglich_regulativ_vereinbar` places both side by side: taken constitutively, incompatible; taken regulatively, compatible through a joint model. The older theorem `mechanismus_und_teleologie_constitutiv_widerstreiten` remains; it says only that the two maxims are different, and is therefore weaker than the new incompatibility theorem.
+
+The boundary between logical compatibility and empirical biology is preserved throughout. The model shows that two procedures of inquiry can be followed at once by one investigator without contradicting each other. It does not show that organized beings arose mechanically, nor that the question of the *Wozu* is fruitful in biology. That is a question of experience and of the history of science, which is discussed from the sources in § 8 with Darwin, Clausius, and Boltzmann. That mechanism and teleology are here construed as the search for causal laws and as the heuristic question of the *Wozu* is a bridge (R5); it stands open and can be disputed. Kant's thought remains that the concept of a natural purpose is "a regulative concept for the reflective Judgement" (Bernard, L8728–8729).
 
 The jump to physico-theology is blocked by a bridge:
 
@@ -277,24 +617,30 @@ The bridge SchlussErlaubt says: an inference from a maxim to a constitutive clai
 
 The logic here too is the later one. Quantifiers over finite ranges of parts (Fin) and decision by case distinction belong to logic after Frege (R3).
 
-One further difference concerning this later logic is to be noted, which bears on teleological judgment. Frege says of number: „Jede einzelne Zahl ist ein selbständiger Gegenstand.“ (`logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt`, L2802; own translation: every single number is a self-standing object). An object determined by the relations of a system, and a natural purpose whose parts are reciprocally cause and effect of their form, are not the same thing. The concept of a natural purpose is "a regulative concept for the reflective Judgement" (Bernard, L8728–8729): it is not derived from axioms, but brought, in the course of investigation, to the particular for which the universal is still lacking. Russell describes formal rigour thus: "Thus the absence of all mention of particular things or properties in logic or pure mathematics is a necessary result of the fact that this study is, as we say," "purely formal." (Russell, *Introduction to Mathematical Philosophy*, 1919, `logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt`, L1427). Precisely for this reason a formal system cannot answer the question whether a given organized being is to be regarded as a natural purpose; it can only check whether what is asserted follows from the bridges that have been posited. That mechanismus_und_teleologie_regulativ_vereinbar says only as much as RegulativVereinbar presupposes is an example of this.
+One further difference concerning this later logic is to be noted, which bears on teleological judgment. Frege says of number: „Jede einzelne Zahl ist ein selbständiger Gegenstand.“ (`logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt`, L2802; own translation: every single number is a self-standing object). An object determined by the relations of a system, and a natural purpose whose parts are reciprocally cause and effect of their form, are not the same thing. The concept of a natural purpose is "a regulative concept for the reflective Judgement" (Bernard, L8728–8729): it is not derived from axioms, but brought, in the course of investigation, to the particular for which the universal is still lacking. Russell describes formal rigour thus: "Thus the absence of all mention of particular things or properties in logic or pure mathematics is a necessary result of the fact that this study is, as we say," "purely formal." (Russell, *Introduction to Mathematical Philosophy*, 1919, `logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt`, L1427). Precisely for this reason a formal system cannot answer the question whether a given organized being is to be regarded as a natural purpose; it can only check whether what is asserted follows from the bridges that have been posited. That the earlier version of mechanismus_und_teleologie_regulativ_vereinbar said only as much as the setting `True` prescribed was an example of this; the new version says more, because it exhibits a witness, but it too says nothing about how nature is constituted.
 
 ## § 8. Remark on newer concepts of time: deep evolutionary time, the arrow of time, and self-organization
 
-Kant held it absurd "to hope that another Newton will arise in the future who shall make comprehensible by us the production of a blade of grass according to natural laws which no design has ordered" (Bernard, L850–852, translator's introduction, quoting this passage). This assumption has been shaken by later natural inquiry. The theory of evolution explains the origin of purposively constructed living beings by variation and selection over very long, geological periods; what looks like design can be the result of a history in which no plan was present. The time required for this is far longer than the periods ascribed to the earth in 1790. To this is added thermodynamics: it knows an arrow of time according to which closed processes tend toward equilibrium; and it describes open systems that are kept far from equilibrium and thereby form ordered structures. A living being is such an open system; it maintains its form by exchanging matter and energy with its surroundings.
+Kant held it absurd "to hope that another Newton will arise in the future who shall make comprehensible by us the production of a blade of grass according to natural laws which no design has ordered" (Bernard, L850–852, translator's introduction, quoting this passage). This assumption has been shaken by later natural inquiry, and its writings now lie on disk.
 
-These doctrines are not quoted here, because their writings are not on disk; they are NOT YET FETCHED and are named only by their generally known content. As to content, however, it must be said: the assumption that no Newton of the blade of grass can come can no longer be maintained, insofar as it concerns the mechanical explicability of organized forms. Kant himself had left the door open: that no sufficient ground of the possibility of organized beings without design could lie hidden in nature would be judged presumptuously by us (own translation; AA V 400:23–24, L9880–9881). Later research has confirmed this reservation, not the bold denial.
+Charles Darwin writes in 1859 in *On the Origin of Species*: "This preservation of favourable variations and the rejection of injurious variations, I call Natural Selection." (`biology/darwin-1859-origin-of-species-1st-ed-en-pg1228.txt`, L2672–2674). In the sixth edition of 1872 the passage reads: "This preservation of favourable individual differences and variations, and the destruction of those which are injurious, I have called Natural Selection, or the Survival of the Fittest." (`biology/darwin-1872-origin-of-species-6th-ed-en-pg2009.txt`, L3300–3303). He sums up descent with modification thus: "Therefore I cannot doubt that the theory of descent with modification embraces all the members of the same class." (`biology/darwin-1859-origin-of-species-1st-ed-en-pg1228.txt`, L14424–14426). Of the time this process requires he says: "What an infinite number of generations, which the mind cannot grasp, must have succeeded each other in the long roll of years!" (ibid., L8715–8717), and of the eye: "Let this process go on for millions on millions of years;" (ibid., L5845–5846). This gives precisely what the sentence about the blade of grass excluded: an explanation of purposively constructed living beings from natural laws that no design has ordered, by variation and selection over geological periods. What looks like design can be the result of a history in which no plan was present.
 
-From this deep time of evolution is to be distinguished the time of the theory of relativity, whose writings now lie on disk. Minkowski begins his lecture: „Von Stund′ an sollen Raum für sich und Zeit für sich völlig zu Schatten herabsinken“ (Minkowski, *Raum und Zeit*, 1908, `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt`, L47). In the English translation by Saha and Bose (1920) the sentence reads: "Henceforth, the old conception of space for itself, and time for itself shall reduce to a mere shadow, and some sort of union of the two will be found consistent with facts." (`spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt`, L4913–4915). This union concerns the ordering of physical processes by place and time, and the dependence of the measurement of time on the state of motion. It is not the time in which species change, and not the arrow of time according to which processes tend toward equilibrium. Darwin's writings on the theory of evolution and the writings of more recent thermodynamics, including that far from equilibrium, are still NOT YET FETCHED; what is said above about evolution, selection, and open systems therefore remains without quotation and is named only by its generally known content. For teleological judgment only this much follows: whatever order of time physics assumes, it changes nothing in the fact that the concept of a natural purpose is regulative and must not be used constitutively.
+To this is added thermodynamics, which gives time a direction. Rudolf Clausius introduces the name: "I propose to call the magnitude S the entropy of the body," (`physics/clausius-1867-mechanical-theory-of-heat-hirst-en-ia-ocr.txt`, L21034–21035). The two fundamental theorems, applied to the universe, read in his words: "1. The energy of the universe is constant." (ibid., L21494) and "2. The entropy of the universe tends to a maximum." (ibid., L21496). From this follows a direction: "the entire condition of the universe must always continue to change in that first direction, and the universe must consequently approach incessantly a limiting condition." (ibid., L21426–21428).
+
+Ludwig Boltzmann observes that mechanics itself knows no direction of time: „Die Grundgleichungen der Mechanik ändern ihre Form nicht im mindesten,“ (`physics/boltzmann-1905-populaere-schriften-de-ia-ocr.txt`, L17947–17948; own translation: the fundamental equations of mechanics do not change their form in the least); nevertheless: „Nun bemerken wir aber schon im gewöhnlichen Leben, daß Zukunft und Vergangenheit keineswegs sich so vollkommen decken, wie die Richtung nach rechts und die nach links, daß vielmehr beide deutlich voneinander verschieden sind.“ (ibid., L17952–17956; own translation: But we already notice in ordinary life that future and past by no means coincide as completely as the direction to the right and that to the left, but rather that the two are clearly different from one another). The second law determines this direction by the entropy, of which it holds that „jede Zustandsänderung nur in dem Sinne vor sich gehen kann, welcher ein Wachstum dieser Funktion bedingt,“ (ibid., L17971–17972; own translation: every change of state can proceed only in the sense that entails a growth of this function). Statistically interpreted: „In der Natur wird immer die Tendenz des Ueberganges von unwahrscheinlicheren zu wahrscheinlicheren Zuständen“ (`physics/boltzmann-1896-vorlesungen-ueber-gastheorie-teil1-de-dta.txt`, L2841–2842; own translation: In nature there will always be the tendency of the transition from less probable to more probable states), and in the *Populäre Schriften*: „Alle Veränderungen, wobei die Entropie größer wird, werden, wie sich Clausius ausdrückt, von selbst vor sich gehen.“ (`physics/boltzmann-1905-populaere-schriften-de-ia-ocr.txt`, L2105–2106; own translation: All changes in which the entropy becomes greater will, as Clausius expresses it, proceed of themselves). The arrow of time is therefore not a fundamental law of motion, but a statement about the transition from the less probable to the more probable. A living being maintains its form by exchanging matter and energy with its surroundings; but the thermodynamics of open systems far from equilibrium, which describes this, is still NOT YET FETCHED and is not quoted here.
+
+As to content, it must be said: the assumption that no Newton of the blade of grass can come can no longer be maintained, insofar as it concerns the mechanical explicability of organized forms. Kant himself had left the door open: that no sufficient ground of the possibility of organized beings without design could lie hidden in nature would be judged presumptuously by us (own translation; AA V 400:23–24, L9880–9881). Later research has confirmed this reservation, not the bold denial. Yet it does not follow that the teleological consideration has become superfluous; it remains as a guiding thread of inquiry, as § 7 represents it model-theoretically.
+
+From this deep time of evolution and from the arrow of time of thermodynamics is to be distinguished the time of the theory of relativity. Minkowski begins his lecture: „Von Stund′ an sollen Raum für sich und Zeit für sich völlig zu Schatten herabsinken“ (Minkowski, *Raum und Zeit*, 1908, `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt`, L47). In the English translation by Saha and Bose (1920) the sentence reads: "Henceforth, the old conception of space for itself, and time for itself shall reduce to a mere shadow, and some sort of union of the two will be found consistent with facts." (`spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt`, L4913–4915). This union concerns the ordering of physical processes by place and time, and the dependence of the measurement of time on the state of motion. It is neither the time in which species change nor the arrow of time of entropy. Modern cosmology on the expansion and horizons of the universe remains NOT YET FETCHED. For teleological judgment only this much follows: whatever order of time physics assumes, it changes nothing in the fact that the concept of a natural purpose is regulative and must not be used constitutively.
 
 What remains is the methodological distinction. A functional explanation, which asks what an organ serves, and a consideration that investigates a system as if it were purposive, guide inquiry. They are therefore not the same as the assertion that nature has purposes. Even one who explains the origin of the eye by selection can ask what the eye serves without thereby asserting a design in nature. The regulative remains separated from the constitutive, even if mechanical explanation reaches further than Kant held possible in 1790. The same holds for artificial systems: that a system arose by optimization explains its origin mechanically; it makes talk of its goals neither a proof of inner purposiveness nor mere nonsense, but leaves it standing as a heuristic whose usefulness is to be tested.
 
-Finally, my own failure is not to be passed over in silence. In *On the Use of Teleological Principles in Philosophy* (1788) I applied the teleological consideration to the human races and assumed original predispositions that were to predetermine the differences (own translation; AA VIII 165:37–166:03, L294–298), against Forster's objections (AA VIII 160:37, L115). That was a constitutive use of a guiding thought: from a principle of consideration an order of human beings was made. The theory of evolution, which brought the Newton of the blade of grass, has also removed the ground from this division; but it did not have to come for the error to become visible, for Forster and Herder objected already then (N3/Hu3). The doctrine that a regulative principle must not be used constitutively is therefore directed not only against present-day technical teleologies, but first against my own use of 1788.
+Finally, my own failure is not to be passed over in silence. In *On the Use of Teleological Principles in Philosophy* (1788) I applied the teleological consideration to the human races and assumed original predispositions that were to predetermine the differences (own translation; AA VIII 165:37–166:03, L294–298), against Forster's objections (AA VIII 160:37, L115). That was a constitutive use of a guiding thought: from a principle of consideration an order of human beings was made. The theory of evolution, which brought the Newton of the blade of grass, has also removed the ground from this division; but it did not have to come for the error to become visible, for Forster and Herder objected already then (N3/Hu3). Forster asked in 1786: „Wer iſt vermoͤgend, den Stammbaum auch nur einer einzigen Varielaͤt bis zu ihrer Gattung hinauf darzulegen“ (`critics/forster-1786-noch-etwas-ueber-die-menschenracen-de-saemmtl-schriften-bd4-1843-ia-ocr.txt`, L656–658; own translation: Who is able to lay out the family tree of even a single variety up to its species), and Herder wrote in the Seventh Book of the *Ideen*: „Kurz, weder vier oder fuͤnf Racen, noch ausſchließende Varietäten giebr es auf der Erde.“ (`critics/herder-1785-ideen-zur-philosophie-der-geschichte-der-menschheit-teil2-1794-de-ia-ocr.txt`, L3384–3386; own translation: In short, there are on the earth neither four or five races, nor exclusive varieties), and: „aber wohl der Amerikaner, der Neger. Ihn alſo ſollt du nicht unterdruͤcken, nicht morden, nicht ſtehlen: denn er iſt ein Menſch, wie du biſt;“ (ibid., L3345–3348; own translation: but indeed the American, the Negro. Him, therefore, thou shalt not oppress, not murder, not rob: for he is a human being, as thou art). The passages are quoted in full in § 5. The doctrine that a regulative principle must not be used constitutively is therefore directed not only against present-day technical teleologies, but first against my own use of 1788.
 
 ---
 
 ## Hinweis zu den Anführungen / Note on citations
 
-Alle deutschen Anführungen wurden maschinell wortgetreu gegen `/workspace/kant-seed/sources/` geprüft. Akademie-Stellen der *Kritik der Urtheilskraft* nach den eingebetteten Marken `|Seite.Zeile|` der Gutenberg-Ausgabe Nr. 55925; „L“ ist die Dateizeile. Englische Anführungen, die Bernard zugeschrieben sind, stammen aus `en-kdu-bernard-pg48433.txt`; alle übrigen englischen Wiedergaben sind eigene Übersetzung. Für die Schrift von 1788 liegt keine englische Übersetzung auf der Arbeitsplatte (NOT YET FETCHED). Keine A/B-Seitenzahl wird als geprüft ausgegeben (Hg2). Anführungen aus dem Regal für neuere Logik und Raum und Zeit (`/workspace/kant-likeness/sources/logic/`, `spacetime/`) nennen ihre Datei und Zeile; Anführungen englischer Originale stehen im deutschen Theil im englischen Wortlaut mit eigener deutscher Übersetzung, als eigene Übersetzung gekennzeichnet. Darwin und die neuere Thermodynamik bleiben NOT YET FETCHED.
+Alle deutschen Anführungen wurden maschinell wortgetreu gegen `/workspace/kant-seed/sources/` geprüft. Akademie-Stellen der *Kritik der Urtheilskraft* nach den eingebetteten Marken `|Seite.Zeile|` der Gutenberg-Ausgabe Nr. 55925; „L“ ist die Dateizeile. Englische Anführungen, die Bernard zugeschrieben sind, stammen aus `en-kdu-bernard-pg48433.txt`; alle übrigen englischen Wiedergaben sind eigene Übersetzung. Für die Schrift von 1788 liegt keine englische Übersetzung auf der Arbeitsplatte (NOT YET FETCHED). Keine A/B-Seitenzahl wird als geprüft ausgegeben (Hg2). Anführungen aus dem Regal für neuere Logik und Raum und Zeit (`/workspace/kant-likeness/sources/logic/`, `spacetime/`) nennen ihre Datei und Zeile; Anführungen englischer Originale stehen im deutschen Theil im englischen Wortlaut mit eigener deutscher Übersetzung, als eigene Übersetzung gekennzeichnet. Anführungen aus dem Regal der Gegner des 18. Jahrhunderts, der Abstammungslehre und der Thermodynamik (`critics/`, `biology/`, `physics/`) nennen ebenso Datei und Zeile; die englischen Wiedergaben von Forster, Herder und Boltzmann sind eigene Übersetzung, die deutschen Wiedergaben von Darwin und Clausius eigene Übersetzung. Die OCR-Abschriften sind mit ihren Scanfehlern unverändert angeführt. Darwin, die klassische Thermodynamik, Forster und Herder liegen nun vor; die Thermodynamik fern vom Gleichgewicht (Prigogine) und die Kosmologie nach 1920 bleiben NOT YET FETCHED.
 
-*All German quotations were checked verbatim by machine against `/workspace/kant-seed/sources/`. Akademie locations in the* Critique of Judgment *follow the embedded `|page.line|` markers of Gutenberg edition no. 55925; "L" is the file line. English quotations attributed to Bernard come from `en-kdu-bernard-pg48433.txt`; all other English renderings are own translation. No English translation of the 1788 essay is on disk (NOT YET FETCHED). No A/B page number is presented as verified (Hg2). Quotations from the shelf on modern logic and space and time (`/workspace/kant-likeness/sources/logic/`, `spacetime/`) name their file and line; German originals (Frege, Minkowski) are quoted in German in the English part, with an own translation where no translation on disk is quoted. Darwin and modern thermodynamics remain NOT YET FETCHED.*
+*All German quotations were checked verbatim by machine against `/workspace/kant-seed/sources/`. Akademie locations in the* Critique of Judgment *follow the embedded `|page.line|` markers of Gutenberg edition no. 55925; "L" is the file line. English quotations attributed to Bernard come from `en-kdu-bernard-pg48433.txt`; all other English renderings are own translation. No English translation of the 1788 essay is on disk (NOT YET FETCHED). No A/B page number is presented as verified (Hg2). Quotations from the shelf on modern logic and space and time (`/workspace/kant-likeness/sources/logic/`, `spacetime/`) name their file and line; German originals (Frege, Minkowski) are quoted in German in the English part, with an own translation where no translation on disk is quoted. Quotations from the shelf of eighteenth-century critics, the theory of descent, and thermodynamics (`critics/`, `biology/`, `physics/`) likewise name file and line; the English renderings of Forster, Herder, and Boltzmann are own translation, and the German renderings of Darwin and Clausius are own translation. The OCR transcriptions are quoted unchanged with their scan errors. Darwin, classical thermodynamics, Forster, and Herder are now on disk; thermodynamics far from equilibrium (Prigogine) and cosmology after 1920 remain NOT YET FETCHED.*

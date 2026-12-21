@@ -177,18 +177,196 @@ theorem mechanismus_und_teleologie_constitutiv_widerstreiten :
   intro h
   exact Maxim.noConfusion h
 
+/- ### Modelltheoretische Vereinbarkeit / Model-theoretic compatibility
+
+  Die frühere Definition setzte RegulativVereinbar als True. Sie ist hier ersetzt durch
+  eine Bestimmung, die sagt, was es heißt, daß eine Nachforschung eine regulative Maxime
+  erfüllt, und durch ein ausdrückliches Modell, das beide Maximen zugleich erfüllt.
+  ---
+  The earlier definition set RegulativVereinbar to True. It is replaced here by a
+  determination of what it means for an inquiry to satisfy a regulative maxim, and by an
+  explicit model that satisfies both maxims at once.
+-/
+
 /--
-  Vereinbarkeit regulativer Maximen: Zwei Maximen, die nur leiten, behaupten nichts, was
-  einander ausschließen könnte. Sie sind vereinbar, weil keine von beiden sagt, wie die
+  Ein Bereich der Nachforschung: Gegenstände, von denen einige als organisirt gelten,
+  und von denen für einige schon ein mechanisches Causalgesetz gefunden ist.
+  ---
+  A domain of inquiry: objects, some of which count as organized, and for some of which
+  a mechanical causal law has already been found.
+-/
+structure InquiryDomain where
+  gegenstaende : Nat
+  organisirt : Fin gegenstaende → Bool
+  causalgesetzGefunden : Fin gegenstaende → Bool
+
+/--
+  Eine Nachforschungspolitik: wie ein Forschender verfährt. mechanischeSuche x sagt, ob er
+  für den Gegenstand x eine mechanische Erklärung sucht; teleologischeLeitfaden x, ob er
+  die Frage, wozu die Theile dienen, als Leitfaden gebraucht; heuristisch sagt, ob dieser
+  Leitfaden nur heuristisch, nicht als Behauptung über die Natur an sich, gebraucht wird.
+  ---
+  An inquiry policy: how an investigator proceeds. mechanischeSuche x says whether he seeks
+  a mechanical explanation for object x; teleologischeLeitfaden x whether he uses the
+  question what the parts serve for as a guiding thread; heuristisch says whether this
+  guiding thread is used only heuristically, not as an assertion about nature in itself.
+-/
+structure InquiryPolicy where
+  mechanischeSuche : Nat → Bool
+  teleologischeLeitfaden : Nat → Bool
+  heuristisch : Bool
+
+/-- Die mechanische Maxime als regulative. / The mechanical maxim as regulative. -/
+def MechanismusMaxim : RegulativeMaxim := ⟨.mechanism⟩
+
+/-- Die teleologische Maxime als regulative. / The teleological maxim as regulative. -/
+def TeleologieMaxim : RegulativeMaxim := ⟨.teleologie⟩
+
+/--
+  Was es heißt, daß eine Politik eine regulative Maxime über einem Bereich erfüllt.
+  Die mechanische Maxime verlangt: überall, wo ein Causalgesetz gefunden ist, wird die
+  mechanische Erklärung gesucht. Die teleologische Maxime verlangt: bei jedem organisirten
+  Gegenstande wird die Frage, wozu die Theile dienen, als Leitfaden gebraucht, und zwar
+  nur heuristisch.
+  ---
+  What it means for a policy to satisfy a regulative maxim over a domain. The mechanical
+  maxim requires: wherever a causal law is found, the mechanical explanation is sought.
+  The teleological maxim requires: for every organized object, the question what the parts
+  serve for is used as a guiding thread, and only heuristically.
+-/
+def SatisfiesMaxim (m : InquiryPolicy) (d : InquiryDomain) (x : RegulativeMaxim) : Prop :=
+  match x.maxim with
+  | .mechanism =>
+      ∀ i : Fin d.gegenstaende, d.causalgesetzGefunden i = true → m.mechanischeSuche i.val = true
+  | .teleologie =>
+      m.heuristisch = true ∧
+      ∀ i : Fin d.gegenstaende, d.organisirt i = true → m.teleologischeLeitfaden i.val = true
+
+/--
+  Constitutive Behauptung: jedes Naturproduct ist nur mechanisch. Sie sagt, wie die
   Natur an sich sei.
   ---
-  Compatibility of regulative maxims: two maxims that only guide assert nothing that could
-  exclude one another. They are compatible because neither says how nature is in itself.
+  Constitutive claim: every natural product is only mechanical. It says how nature is
+  in itself.
 -/
-def RegulativVereinbar (_a _b : RegulativeMaxim) : Prop := True
+def ConstitutiveAllMechanical (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) : Prop :=
+  ∀ i : Fin d.gegenstaende, mechanisch i = true
+
+/--
+  Constitutive Behauptung: einiges Naturproduct ist nicht mechanisch.
+  ---
+  Constitutive claim: some natural product is not mechanical.
+-/
+def ConstitutiveNonMechanical (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) : Prop :=
+  ∃ i : Fin d.gegenstaende, mechanisch i = false
+
+/--
+  Die beiden constitutiven Behauptungen sind unverträglich: kein Bereich und keine
+  Bestimmung, was mechanisch sei, erfüllt beide zugleich.
+  ---
+  The two constitutive claims are incompatible: no domain and no determination of what
+  is mechanical satisfies both at once.
+-/
+theorem constitutive_all_und_non_mechanical_unvertraeglich
+    (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) :
+    ¬ (ConstitutiveAllMechanical d mechanisch ∧ ConstitutiveNonMechanical d mechanisch) := by
+  intro h
+  obtain ⟨hall, i, hi⟩ := h
+  have := hall i
+  rw [this] at hi
+  exact Bool.noConfusion hi
+
+/--
+  Gemeinsames regulatives Modell: eine Politik, die für jeden Gegenstand die mechanische
+  Erklärung sucht und bei jedem Gegenstand die Frage, wozu die Theile dienen, als
+  heuristischen Leitfaden gebraucht, um neue mechanische Wege zu finden.
+  ---
+  Joint regulative model: a policy that seeks the mechanical explanation for every object
+  and uses, for every object, the question what the parts serve for as a heuristic guiding
+  thread in order to find new mechanical pathways.
+-/
+def JointRegulativeModel : InquiryPolicy :=
+  { mechanischeSuche := fun _ => true
+    teleologischeLeitfaden := fun _ => true
+    heuristisch := true }
+
+/-- Ein Bereich mit drei Gegenständen, zwei organisirten, bei zweien ein Causalgesetz gefunden. -/
+def bereich : InquiryDomain :=
+  { gegenstaende := 3
+    organisirt := fun i => i.val != 0
+    causalgesetzGefunden := fun i => i.val != 2 }
+
+theorem joint_model_erfuellt_mechanismus (d : InquiryDomain) :
+    SatisfiesMaxim JointRegulativeModel d MechanismusMaxim := by
+  intro i _
+  rfl
+
+theorem joint_model_erfuellt_teleologie (d : InquiryDomain) :
+    SatisfiesMaxim JointRegulativeModel d TeleologieMaxim := by
+  refine ⟨rfl, ?_⟩
+  intro i _
+  rfl
+
+/--
+  Vereinbarkeit der regulativen Maximen, modelltheoretisch: es giebt eine Politik, die
+  über jedem Bereich beide regulativen Maximen zugleich erfüllt.
+  ---
+  Compatibility of the regulative maxims, model-theoretically: there is a policy that
+  satisfies both regulative maxims at once over every domain.
+-/
+def RegulativVereinbar (a b : RegulativeMaxim) : Prop :=
+  ∃ m : InquiryPolicy, ∀ d : InquiryDomain, SatisfiesMaxim m d a ∧ SatisfiesMaxim m d b
 
 theorem mechanismus_und_teleologie_regulativ_vereinbar :
-    RegulativVereinbar ⟨.mechanism⟩ ⟨.teleologie⟩ := trivial
+    RegulativVereinbar MechanismusMaxim TeleologieMaxim :=
+  ⟨JointRegulativeModel, fun d => ⟨joint_model_erfuellt_mechanismus d, joint_model_erfuellt_teleologie d⟩⟩
+
+/--
+  Die Vereinbarkeit ist nicht leer: es giebt auch Politiken, die eine der Maximen nicht
+  erfüllen. Eine Politik, die nie mechanisch sucht, erfüllt die mechanische Maxime über
+  bereich nicht; eine Politik, die den Leitfaden constitutiv gebraucht, erfüllt die
+  teleologische Maxime nicht.
+  ---
+  The compatibility is not empty: there are also policies that fail one of the maxims.
+  A policy that never searches mechanically does not satisfy the mechanical maxim over
+  bereich; a policy that uses the guiding thread constitutively does not satisfy the
+  teleological maxim.
+-/
+def nieMechanisch : InquiryPolicy :=
+  { mechanischeSuche := fun _ => false, teleologischeLeitfaden := fun _ => true, heuristisch := true }
+
+theorem nieMechanisch_erfuellt_mechanismus_nicht :
+    ¬ SatisfiesMaxim nieMechanisch bereich MechanismusMaxim := by
+  intro h
+  have := h ⟨1, by decide⟩ rfl
+  exact Bool.noConfusion this
+
+def constitutiverLeitfaden : InquiryPolicy :=
+  { mechanischeSuche := fun _ => true, teleologischeLeitfaden := fun _ => true, heuristisch := false }
+
+theorem constitutiver_leitfaden_erfuellt_teleologie_nicht (d : InquiryDomain) :
+    ¬ SatisfiesMaxim constitutiverLeitfaden d TeleologieMaxim := by
+  intro h
+  exact Bool.noConfusion h.1
+
+/--
+  Der Unterschied: constitutiv genommen, sind die beiden Behauptungen über die Natur an
+  sich unverträglich; regulativ genommen, als Regeln der Nachforschung, werden beide von
+  einer einzigen Politik erfüllt. Die Vereinbarkeit ist damit durch ein Modell gezeigt,
+  nicht durch die Setzung True. Sie ist eine Vereinbarkeit von Verfahren, keine Aussage
+  darüber, wie organisirte Wesen entstanden sind.
+  ---
+  The difference: taken constitutively, the two claims about nature in itself are
+  incompatible; taken regulatively, as rules of inquiry, both are satisfied by a single
+  policy. Compatibility is thus shown by a model, not by setting True. It is a
+  compatibility of procedures, not a statement about how organized beings arose.
+-/
+theorem antinomie_constitutiv_unvertraeglich_regulativ_vereinbar
+    (d : InquiryDomain) (mechanisch : Fin d.gegenstaende → Bool) :
+    ¬ (ConstitutiveAllMechanical d mechanisch ∧ ConstitutiveNonMechanical d mechanisch) ∧
+    RegulativVereinbar MechanismusMaxim TeleologieMaxim :=
+  ⟨constitutive_all_und_non_mechanical_unvertraeglich d mechanisch,
+   mechanismus_und_teleologie_regulativ_vereinbar⟩
 
 /--
   Der Gebrauch entscheidet: dieselbe Maxime kann als regulative gebraucht werden, ohne
@@ -271,5 +449,10 @@ theorem erlaubt_ist_nicht_bewiesen (m : Maximengebrauch) (p : Physikotheologie)
 #print axioms artifact_not_naturzweck
 #print axioms organismus_wechselseitig
 #print axioms kein_sprung_vom_regulativen
+#print axioms mechanismus_und_teleologie_regulativ_vereinbar
+#print axioms constitutive_all_und_non_mechanical_unvertraeglich
+#print axioms antinomie_constitutiv_unvertraeglich_regulativ_vereinbar
+#print axioms nieMechanisch_erfuellt_mechanismus_nicht
+#print axioms constitutiver_leitfaden_erfuellt_teleologie_nicht
 
 end KU.Teleologie
