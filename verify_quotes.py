@@ -39,12 +39,12 @@ kant={}
 for f in sorted(glob.glob(SRC+'*.txt')):
     kant[os.path.basename(f)]=norm(open(f,encoding='utf-8').read())
 shelf_paths={}
-for f in sorted(glob.glob(SHELF+'logic/*.txt')+glob.glob(SHELF+'spacetime/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'physics/*.txt')):
+for f in sorted(glob.glob(SHELF+'logic/*.txt')+glob.glob(SHELF+'spacetime/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'physics/*.txt')+glob.glob(SHELF+'computability/*.txt')):
     shelf_paths[os.path.basename(os.path.dirname(f))+'/'+os.path.basename(f)]=f
 de_all=' '.join(v for k,v in kant.items() if k.startswith('de-'))
 en_all=' '.join(v for k,v in kant.items() if k.startswith('en-'))
 
-SHELF_RE=re.compile(r'((?:logic|spacetime|critics|biology|physics)/[\w.\-]+\.txt)')
+SHELF_RE=re.compile(r'((?:logic|spacetime|critics|biology|physics|computability)/[\w.\-]+\.txt)')
 L_RE=re.compile(r'\bL(\d+)(?:[\u2013-](\d+))?')
 
 def cite_after(t, end, limit=420):
@@ -132,7 +132,7 @@ print(f"Kant German quotations: {len(res['de'])}, mismatches: {len(df)}")
 for x in df: print('  DE MISS', x['file'], '|', x['quote'])
 print(f"Kant English quotations attributed to translations on disk (Bernard): {len(res['en'])}, mismatches: {len(ef)}")
 for x in ef: print('  EN MISS', x['file'], '|', x['quote'])
-print(f"Shelf quotations (logic, spacetime, critics, biology, physics) (verbatim + cited file line L): {len(res['shelf'])}, mismatches: {len(sf)}")
+print(f"Shelf quotations (logic, spacetime, critics, biology, physics, computability) (verbatim + cited file line L): {len(res['shelf'])}, mismatches: {len(sf)}")
 for x in res['shelf']:
     print('  ', 'OK  ' if x['ok'] else 'MISS', x['file'], x['src'], x['L'], '|', x['quote'])
 print(f"A/B-like page tokens: {len(res['ab'])}")

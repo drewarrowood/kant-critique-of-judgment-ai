@@ -180,3 +180,39 @@ On Drew Arrowood's word ("Keep fetching and developing"), the eighteenth-century
 All quotations from this shelf are checked by `verify_quotes.py` verbatim against the named file and against the stated line L.
 
 Still NOT YET FETCHED and therefore not quoted: thermodynamics far from equilibrium (Prigogine); Clausius's German paper of 1865; English translations of Forster and Herder; modern cosmology on the expansion and horizons of the universe; Frege's *Begriffsschrift* (1879); Frege's *Über Sinn und Bedeutung*, pp. 37–50.
+
+## 6. Berechenbarkeit und Informationstheorie (`/workspace/kant-likeness/sources/computability/`)
+
+Auf Drew Arrowoods Wort (*Yes please*, *Continue*) liegt das Regal der Berechenbarkeit und Informationstheorie unter `/workspace/kant-likeness/sources/computability/`, verzeichnet in `SOURCES-COMPUTABILITY.md`. Hier sind nur die Schriften aufgeführt, die in diesem Repositorium angeführt sind. „L“ ist die Zeile der gespeicherten Datei.
+
+| Datei | Werk / Ausgabe | Bytes / Zeilen | Rechtsstand | Angeführt in |
+|---|---|---|---|---|
+| `computability/turing-1950-computing-machinery-and-intelligence-en-depositonce-reprint2026.txt` | Alan M. Turing, *Computing Machinery and Intelligence*, Mind 59 (1950), englisch; Nachdruck 2026, DepositOnce, TU Berlin, DOI 10.14279/depositonce-26146 (pdftotext) | 71.680 / 1.233 | UK/EU seit 1.1.2025 gemeinfrei; DepositOnce: Public Domain Mark 1.0; US-Stand nicht abschließend geprüft | Ästhetik § 10 (L29, L89, L600–603, L613, L637–638, L647–648, L768–770, L804–805, L806–807, L807–809, L951–952); deutsch als eigene Übersetzung |
+| `computability/shannon-1948-mathematical-theory-of-communication-en-reprint.txt` | Claude E. Shannon, *A Mathematical Theory of Communication*, Bell System Technical Journal 27 (1948), englisch; neu gesetzter Nachdruck _Reprinted with corrections_ (Harvard-Seite; pdftotext) | 158.621 / 5.388 | **nicht** als gemeinfrei bestätigt; frei herunterladbar, ohne Lizenzangabe | Teleologie § 9 (L19–21, L763–764, L823–825, L1190–1191); deutsch als eigene Übersetzung |
+
+Turing: Angeführt ist ausschließlich Turings eigener Text. Die Zusätze des Nachdrucks von 2026 — die Editor's note am Anfang (L10–17), die Angaben zum Abstract (L19–22) und die Editor's notes im Text (L289, L517, L686, L788, L1202) — werden nicht angeführt.
+
+Shannon: Da der Nachdruck keine ausdrückliche Angabe der Gemeinfreiheit trägt, werden nur kurze Stellen zum gelehrten Gebrauch angeführt (acht Anführungen, vier Stellen in beiden Sprachen), keine größeren Textstücke. Die Formeln sind nicht angeführt, weil die Textfassung Zeichen aus Mathematikschriften als `[U+00XX]` wiedergiebt und das Minuszeichen als Komma. Der Begriff der Kreuzentropie kommt in der Schrift von 1948 nicht vor.
+
+Alle Anführungen aus diesem Regal werden von `verify_quotes.py` wortgetreu gegen die genannte Datei und gegen die angegebene Zeile L geprüft; `computability/` ist dazu in die Regalordner des Prüfskripts aufgenommen.
+
+Weiterhin NOT YET FETCHED und darum nicht angeführt: Gödel (1931), Turing (1936/37), Church (1936), Post (1936); ebenso Boole (1854), der auf dem Regal liegt, aber hier nicht angeführt ist.
+
+---
+
+## 6. Computability and information theory (`/workspace/kant-likeness/sources/computability/`)
+
+On Drew Arrowood's word (*Yes please*, *Continue*), the shelf of computability and information theory lies under `/workspace/kant-likeness/sources/computability/`, indexed in `SOURCES-COMPUTABILITY.md`. Only the writings quoted in this repository are listed here. "L" is the line of the saved file.
+
+| File | Work / edition | Bytes / lines | Rights status | Quoted in |
+|---|---|---|---|---|
+| `computability/turing-1950-computing-machinery-and-intelligence-en-depositonce-reprint2026.txt` | Alan M. Turing, *Computing Machinery and Intelligence*, Mind 59 (1950), English; 2026 reprint, DepositOnce, TU Berlin, DOI 10.14279/depositonce-26146 (pdftotext) | 71,680 / 1,233 | public domain in UK/EU since 1 Jan 2025; DepositOnce: Public Domain Mark 1.0; US status not finally checked | Aesthetic § 10 (L29, L89, L600–603, L613, L637–638, L647–648, L768–770, L804–805, L806–807, L807–809, L951–952); German as own translation |
+| `computability/shannon-1948-mathematical-theory-of-communication-en-reprint.txt` | Claude E. Shannon, *A Mathematical Theory of Communication*, Bell System Technical Journal 27 (1948), English; re-typeset reprint "Reprinted with corrections" (Harvard page; pdftotext) | 158,621 / 5,388 | **not** confirmed public domain; freely downloadable, no license statement | Teleology § 9 (L19–21, L763–764, L823–825, L1190–1191); German as own translation |
+
+Turing: Only Turing's own text is quoted. The additions of the 2026 reprint — the Editor's note at the beginning (L10–17), the abstract particulars (L19–22), and the Editor's notes in the text (L289, L517, L686, L788, L1202) — are not quoted.
+
+Shannon: Since the reprint carries no explicit statement of public domain, only brief passages are quoted for scholarly use (eight quotations, four passages in both languages), no larger stretches of text. The formulae are not quoted, because the text version renders symbols from mathematics fonts as `[U+00XX]` and the minus sign as a comma. The term cross-entropy does not occur in the 1948 paper.
+
+All quotations from this shelf are checked by `verify_quotes.py` verbatim against the named file and the stated line L; `computability/` has been added to the shelf folders of the checking script.
+
+Still NOT YET FETCHED and therefore not quoted: Gödel (1931), Turing (1936/37), Church (1936), Post (1936); likewise Boole (1854), which is on the shelf but not quoted here.
