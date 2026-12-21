@@ -63,6 +63,61 @@ Nach Regel R5 wird sie so gestellt, daß sie scheitern kann:
 
 Der Plan der Ausführung folgt dem Werk: zuerst die ästhetische Urtheilskraft mit dem interesselosen Wohlgefallen, der Zweckmäßigkeit ohne Zweck, dem Erhabenen und dem Genie; dann die teleologische Urtheilskraft mit dem Naturzweck, dem Unterschied von Maschine und organisirtem Wesen und dem bloß regulativen Gebrauch der Zweckbetrachtung.
 
+## § 7. Die Urtheilskraft in Lean: bestimmend und reflectirend
+
+Auf die Weisung Drew Arrowoods, die Argumente auch in Lean zu formuliren, sind die Unterscheidungen dieser Kritik in reinem Lean 4 (Fassung 4.37.1, ohne Mathlib) niedergeschrieben und vom Beweisprüfer angenommen worden. Die Dateien liegen unter [lean/](../lean/README.md). Vorausgeschickt sei, was eine solche Formulirung leisten kann und was nicht. Lean prüft, ob ein Satz aus den angegebenen Voraussetzungen folgt; es prüft nicht, ob die Voraussetzungen wahr sind. Darum sind nach R5 alle Brücken zwischen dem Kantischen Begriff und dem formalen Modell als Felder einer Struktur oder als Parameter eines Satzes hingeschrieben, so daß man sie lesen, bestreiten und den Satz damit zu Fall bringen kann. Kein Satz enthält ein sorry, und keine Behauptung über die Urtheilskraft ist als axiom eingeschmuggelt.
+
+Die bestimmende Urtheilskraft wird als Function dargestellt, deren Regel ein Parameter ist:
+
+```lean
+def determining {P : Type} (allgemein : P → Prop) (besonderes : P) : Prop :=
+  allgemein besonderes
+
+theorem determining_applies_given_rule {P : Type} (regel : P → Prop) (x : P) :
+    determining regel x ↔ regel x := Iff.rfl
+```
+
+Die Regel allgemein steht vor dem Fall besonderes fest; das Urtheil sagt nur, ob der Fall unter sie fällt (AA V 179:19–21, L951–953). Der Satz determining_applies_given_rule ist eine bloße Entfaltung der Definition und sagt nichts Tieferes; er zeigt nur, daß hier nichts außer der gegebenen Regel entscheidet.
+
+Eine geschlossene bestimmende Nachschlagetafel ist eine endliche Liste von Paaren aus Fall und Allgemeinem, die vorliegt, bevor geurtheilt wird:
+
+```lean
+structure LookupTable (P U : Type) where
+  entries : List (P × U)
+
+structure Reflective (P U : Type) where
+  sucht : P → Option U
+  regulativ : Bool
+  regulativ_nur : regulativ = true
+
+def ReducedToTable {P U : Type} [DecidableEq P] (r : Reflective P U)
+    (t : LookupTable P U) : Prop :=
+  ∀ x, r.sucht x = t.lookup x
+```
+
+Die reflectirende Urtheilskraft hat „nur das Besondere gegeben, wozu sie das Allgemeine finden soll“ (AA V 179:24–26, L956–958). Im Modell ist sucht das Verfahren, das zum gegebenen Besonderen ein Allgemeines vorschlägt, und regulativ_nur hält fest, daß das leitende Princip nur zum Reflectiren dient. Die Brücke ReducedToTable sagt, was es heißt, ein solches Verfahren auf eine Tafel zurückzuführen: es antwortet auf jeden Fall so, wie die vorher feststehende Tafel antwortet.
+
+Daraus folgen zwei Sätze:
+
+```lean
+theorem reduced_answer_is_preset {P U : Type} [DecidableEq P]
+    (r : Reflective P U) (t : LookupTable P U) (h : ReducedToTable r t)
+    (x : P) (u : U) (hx : r.sucht x = some u) :
+    ∃ k, (k, u) ∈ t.entries
+
+theorem not_reduced_of_more_answers {P U : Type} [DecidableEq P] [DecidableEq U]
+    (r : Reflective P U) (t : LookupTable P U)
+    (xs : List P)
+    (_hdef : ∀ x ∈ xs, (r.sucht x).isSome)
+    (hdistinct : (xs.filterMap r.sucht).Nodup)
+    (hmore : t.entries.length < (xs.filterMap r.sucht).length) :
+    ¬ ReducedToTable r t
+```
+
+Der erste Satz sagt: Ist das Verfahren auf eine Tafel zurückgeführt, so steht jede seiner Antworten schon als Eintrag in dieser Tafel. Das Allgemeine ist dann nicht zu dem Besonderen gefunden, sondern anderwärts hergenommen, „weil sie sonst bestimmende Urtheilskraft sein würde“ (AA V 180:12–13, L982–983). Der zweite Satz sagt: Giebt ein Verfahren auf einer Liste von Fällen lauter verschiedene Antworten, und sind es mehr, als die Tafel Einträge hat, so kann es nicht auf diese Tafel zurückgeführt werden. Eine geschlossene Tafel ist durch das erschöpft, was in ihr schon steht.
+
+Die Grenze dieser Formalisirung ist offen zu nennen. Sie beweist nicht, daß ein lernendes System reflectirend urtheilt oder nicht. Eine gelernte Function ist selbst endlich dargestellt, und man könnte sie eine sehr große Tafel nennen. Der Satz trifft nur Tafeln, deren Einträge vor den Fällen feststehen; ob die Gewichte eines Modells, die erst aus den Fällen entstehen, in diesem Sinne »vorher feststehen«, ist keine Frage, die Lean entscheidet, sondern die Frage des § 6. Ferner ist die Logik, in der dies geschrieben ist, nicht die Logik von 1790. Abhängige Typen, Quantoren über beliebige Typen und Listen als endliche Folgen gehören der Logik nach Frege an; die Tafel der Urtheile in der *Kritik der reinen Vernunft* kann Beziehungen zwischen mehreren Gliedern nicht eigens ausdrücken (R3). Die Formulirung ist also ein Werkzeug, das nach Kant entstanden ist, und sie wird als solches gebraucht, nicht als Beweis, daß Kant sie besessen hätte (R1).
+
 ---
 
 # Preface
@@ -120,6 +175,61 @@ Under Rule R5 it is stated so that it can fail:
 - **The condition of failure:** If it can be shown that an artificial system itself posits the principle of its ordering and uses it as merely guiding, not as determining, without an objective function given from outside or an evaluation signal given from outside deciding the selection of the universal, then the core thesis is refuted, and the system would be closer to reflective judgment than is assumed here. If, on the contrary, it can be shown in every case that the choice of the universal is decided by such an external prescription, then the thesis is confirmed.
 
 The plan of execution follows the work: first aesthetic judgment, with disinterested pleasure, purposiveness without purpose, the sublime, and genius; then teleological judgment, with the natural purpose, the difference between machine and organized being, and the merely regulative use of the consideration of purposes.
+
+## § 7. Judgment in Lean: determining and reflective
+
+On Drew Arrowood's instruction to formulate the arguments in Lean as well, the distinctions of this Critique have been written down in pure Lean 4 (version 4.37.1, without Mathlib) and accepted by the proof checker. The files are under [lean/](../lean/README.md). Let it be said in advance what such a formulation can accomplish and what it cannot. Lean checks whether a proposition follows from the stated premises; it does not check whether the premises are true. Therefore, following R5, all bridges between the Kantian concept and the formal model are written as fields of a structure or as parameters of a theorem, so that one can read them, dispute them, and thereby bring the theorem down. No theorem contains a sorry, and no claim about judgment is smuggled in as an axiom.
+
+Determining judgment is represented as a function whose rule is a parameter:
+
+```lean
+def determining {P : Type} (allgemein : P → Prop) (besonderes : P) : Prop :=
+  allgemein besonderes
+
+theorem determining_applies_given_rule {P : Type} (regel : P → Prop) (x : P) :
+    determining regel x ↔ regel x := Iff.rfl
+```
+
+The rule allgemein is fixed before the case besonderes; the judgment says only whether the case falls under it (AA V 179:19–21, L951–953). The theorem determining_applies_given_rule is a mere unfolding of the definition and says nothing deeper; it only shows that nothing besides the given rule decides here.
+
+A closed determining lookup table is a finite list of pairs of case and universal, present before judging takes place:
+
+```lean
+structure LookupTable (P U : Type) where
+  entries : List (P × U)
+
+structure Reflective (P U : Type) where
+  sucht : P → Option U
+  regulativ : Bool
+  regulativ_nur : regulativ = true
+
+def ReducedToTable {P U : Type} [DecidableEq P] (r : Reflective P U)
+    (t : LookupTable P U) : Prop :=
+  ∀ x, r.sucht x = t.lookup x
+```
+
+Reflective judgment has "only the particular be given for which the universal has to be found" (Bernard, L1784–1785). In the model sucht is the procedure that proposes a universal for the given particular, and regulativ_nur records that the guiding principle serves only for reflecting. The bridge ReducedToTable says what it means to reduce such a procedure to a table: it answers every case as the previously fixed table answers.
+
+From this two theorems follow:
+
+```lean
+theorem reduced_answer_is_preset {P U : Type} [DecidableEq P]
+    (r : Reflective P U) (t : LookupTable P U) (h : ReducedToTable r t)
+    (x : P) (u : U) (hx : r.sucht x = some u) :
+    ∃ k, (k, u) ∈ t.entries
+
+theorem not_reduced_of_more_answers {P U : Type} [DecidableEq P] [DecidableEq U]
+    (r : Reflective P U) (t : LookupTable P U)
+    (xs : List P)
+    (_hdef : ∀ x ∈ xs, (r.sucht x).isSome)
+    (hdistinct : (xs.filterMap r.sucht).Nodup)
+    (hmore : t.entries.length < (xs.filterMap r.sucht).length) :
+    ¬ ReducedToTable r t
+```
+
+The first theorem says: if the procedure is reduced to a table, every one of its answers already stands as an entry in that table. The universal is then not found for the particular, but taken from elsewhere, "because then it would be the determinant Judgement" (Bernard, L1806–1807). The second theorem says: if a procedure gives pairwise different answers on a list of cases, and there are more of them than the table has entries, it cannot be reduced to this table. A closed table is exhausted by what already stands in it.
+
+The limit of this formalization is to be named openly. It does not prove that a learning system judges reflectively or not. A learned function is itself finitely represented, and one could call it a very large table. The theorem touches only tables whose entries are fixed before the cases; whether the weights of a model, which arise only from the cases, are "fixed beforehand" in this sense is not a question Lean decides, but the question of § 6. Further, the logic in which this is written is not the logic of 1790. Dependent types, quantifiers over arbitrary types, and lists as finite sequences belong to logic after Frege; the table of judgments in the *Critique of Pure Reason* cannot express relations between several terms in their own right (R3). The formulation is therefore a tool that arose after Kant, and it is used as such, not as proof that Kant possessed it (R1).
 
 ---
 

@@ -99,7 +99,7 @@ All quotations were checked verbatim against the files on 20 December 2026 with 
 
 1. Eine Ausgabe der *Kritik der reinen Vernunft* mit A/B-Randpaginierung (Hg2).
 2. Englisch für *Über den Gebrauch teleologischer Principien in der Philosophie* (1788) — eigene Übersetzung, gekennzeichnet.
-3. Englisch für *Beobachtungen über das Gefühl des Schönen und Erhabenen* (1764) — die OCR-Fassung von 1799 liegt nicht als geprüfte Quelle für wörtliche Anführung vor; eigene Übersetzung, gekennzeichnet.
+3. Englisch für *Beobachtungen über das Gefühl des Schönen und Erhabenen* (1764) — die englische Sammelausgabe von 1799 liegt auf der Arbeitsplatte (`en-essays-and-treatises-1799-vol2-ia.txt`), aber nur als fehlerhafte OCR-Abschrift; darum ist die englische Wiedergabe von AA II 253 als eigene Übersetzung gekennzeichnet und nicht aus dieser Abschrift angeführt.
 4. Englisch für *Von den verschiedenen Racen der Menschen* (1775), *Der Streit der Fakultäten* (1798) und *Die Metaphysik der Sitten* (AA VI).
 5. Georg Forsters und J. G. Herders Entgegnungen zur Rassenfrage (N3).
 6. Die erste Einleitung in die *Kritik der Urtheilskraft* ist in der vorliegenden Gutenberg-Ausgabe nicht gesondert geprüft.
@@ -112,7 +112,7 @@ All quotations were checked verbatim against the files on 20 December 2026 with 
 
 1. An edition of the *Critique of Pure Reason* with A/B marginal pagination (Hg2).
 2. English for *On the Use of Teleological Principles in Philosophy* (1788) — own translation, marked.
-3. English for *Observations on the Feeling of the Beautiful and Sublime* (1764) — the 1799 OCR version is not present as a verified source for verbatim quotation; own translation, marked.
+3. English for *Observations on the Feeling of the Beautiful and Sublime* (1764) — the 1799 English collected edition is on disk (`en-essays-and-treatises-1799-vol2-ia.txt`), but only as a noisy OCR scan; that is why the English rendering of AA II 253 is marked own translation and is not quoted from that scan.
 4. English for *Of the Different Races of Human Beings* (1775), *The Conflict of the Faculties* (1798), and *The Metaphysics of Morals* (AA VI).
 5. Georg Forster's and J. G. Herder's replies on race (N3).
 6. The First Introduction to the *Critique of Judgment* has not been separately checked in the present Gutenberg edition.

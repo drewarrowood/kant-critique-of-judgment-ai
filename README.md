@@ -63,6 +63,7 @@ Everything is written first in clear 18th-century Königsberg German, with the f
 | [SOURCES.md](SOURCES.md) | Geprüftes Quellenverzeichniß |
 | `build_site.py` | baut die Webausgabe nach `docs/` |
 | `verify_quotes.py`, `check_locators.py` | prüfen jede Anführung und ihre Fundstelle gegen die Quellen auf der Arbeitsplatte |
+| [lean/](lean/README.md) | Formulierungen der Argumente in Lean 4: bestimmende und reflectirende Urtheilskraft, die vier Momente des Geschmacks, Bewerthungszahl, Mathematisch-Erhabenes, Naturzweck und Kunstproduct, Antinomie, Sperre gegen die Physikotheologie |
 
 ---
 
@@ -79,3 +80,18 @@ Everything is written first in clear 18th-century Königsberg German, with the f
 | [SOURCES.md](SOURCES.md) | Verified source ledger |
 | `build_site.py` | builds the web edition into `docs/` |
 | `verify_quotes.py`, `check_locators.py` | check every quotation and its location against the sources on disk |
+| [lean/](lean/README.md) | Formulations of the arguments in Lean 4: determining and reflective judgment, the four moments of taste, aesthetic score, mathematical sublime, natural purpose and artifact, antinomy, block against physico-theology |
+
+## 5. Lean-Formulierungen und neuere Begriffe von Raum und Zeit
+
+Auf die Weisung Drew Arrowoods vom 20. December 2026 sind die Argumente dieser Kritik auch in Lean 4 formulirt. Die Dateien liegen in [lean/](lean/README.md); wie man sie mit Lean 4.37.1 prüft, steht in [lean/README.md](lean/README.md). Die Erläuterungen stehen zweisprachig in der [Vorrede § 7](00-vorrede/vorrede.md), in der [Ästhetischen Urtheilskraft § 8](01-aesthetik/aesthetik.md) und in der [Teleologischen Urtheilskraft § 7](02-teleologie/teleologie.md). Lean prüft nur, ob ein Satz aus seinen Voraussetzungen folgt; die Brücken zum Kantischen Begriff stehen darum offen als Felder und Parameter da (R5).
+
+Anmerkungen über neuere Begriffe von Raum und Zeit stehen in der [Ästhetischen Urtheilskraft § 9](01-aesthetik/aesthetik.md) (kosmischer Maßstab und relativistische Raumzeit beim Mathematisch-Erhabenen) und in der [Teleologischen Urtheilskraft § 8](02-teleologie/teleologie.md) (tiefe Entwicklungszeit, Zeitpfeil und Selbstorganisation, samt der offenen Rechenschaft über 1788).
+
+---
+
+## 5. Lean formulations and newer concepts of space and time
+
+On Drew Arrowood's instruction of 20 December 2026, the arguments of this Critique are also formulated in Lean 4. The files are in [lean/](lean/README.md); how to check them with Lean 4.37.1 is stated in [lean/README.md](lean/README.md). The explanations stand bilingually in [Preface § 7](00-vorrede/vorrede.md), [Aesthetic Judgment § 8](01-aesthetik/aesthetik.md), and [Teleological Judgment § 7](02-teleologie/teleologie.md). Lean checks only whether a theorem follows from its premises; the bridges to the Kantian concept therefore stand open as fields and parameters (R5).
+
+Remarks on newer concepts of space and time stand in [Aesthetic Judgment § 9](01-aesthetik/aesthetik.md) (cosmological scale and relativistic spacetime in the mathematical sublime) and in [Teleological Judgment § 8](02-teleologie/teleologie.md) (deep evolutionary time, the arrow of time, and self-organization, together with the open accounting for 1788).

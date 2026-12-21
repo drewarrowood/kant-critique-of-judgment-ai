@@ -13,7 +13,7 @@
 <nav class="site" aria-label="Inhalt / Contents"><a href="index.html">Übersicht · Overview</a><a href="vorrede.html" aria-current="page">Vorrede · Preface</a><a href="architektonik.html">Architektonik · Architectonic</a><a href="rules.html">Regeln · Rules</a><a href="sources.html">Quellen · Sources</a><a href="https://github.com/drewarrowood/kant-critique-of-judgment-ai">GitHub</a></nav>
 </div></header>
 <main>
-<div class="toc"><strong>Inhalt · Contents</strong><div class="cols"><ol><li><a href="#p1">§ 1. Das dritte kritische Geschäft und die Frage nach der Urtheilskraft</a></li><li><a href="#p2">§ 2. Die Kluft zwischen Natur und Freiheit</a></li><li><a href="#p3">§ 3. Bestimmende und reflectirende Urtheilskraft</a></li><li><a href="#p4">§ 4. Zwei Richtungen der Reflexion: Ästhetik und Teleologie</a></li><li><a href="#p5">§ 5. Grenzen, die hier nicht verrückt werden</a></li><li><a href="#p6">§ 6. Grundbehauptung und Fehlschlagstest</a></li></ol><ol><li><a href="#p1-2">§ 1. The third critical enterprise and the question of judgment</a></li><li><a href="#p2-2">§ 2. The gulf between nature and freedom</a></li><li><a href="#p3-2">§ 3. Determining and reflective judgment</a></li><li><a href="#p4-2">§ 4. Two directions of reflection: aesthetic and teleology</a></li><li><a href="#p5-2">§ 5. Boundaries that are not moved here</a></li><li><a href="#p6-2">§ 6. Core thesis and test of failure</a></li></ol></div></div>
+<div class="toc"><strong>Inhalt · Contents</strong><div class="cols"><ol><li><a href="#p1">§ 1. Das dritte kritische Geschäft und die Frage nach der Urtheilskraft</a></li><li><a href="#p2">§ 2. Die Kluft zwischen Natur und Freiheit</a></li><li><a href="#p3">§ 3. Bestimmende und reflectirende Urtheilskraft</a></li><li><a href="#p4">§ 4. Zwei Richtungen der Reflexion: Ästhetik und Teleologie</a></li><li><a href="#p5">§ 5. Grenzen, die hier nicht verrückt werden</a></li><li><a href="#p6">§ 6. Grundbehauptung und Fehlschlagstest</a></li><li><a href="#p7">§ 7. Die Urtheilskraft in Lean: bestimmend und reflectirend</a></li></ol><ol><li><a href="#p1-2">§ 1. The third critical enterprise and the question of judgment</a></li><li><a href="#p2-2">§ 2. The gulf between nature and freedom</a></li><li><a href="#p3-2">§ 3. Determining and reflective judgment</a></li><li><a href="#p4-2">§ 4. Two directions of reflection: aesthetic and teleology</a></li><li><a href="#p5-2">§ 5. Boundaries that are not moved here</a></li><li><a href="#p6-2">§ 6. Core thesis and test of failure</a></li><li><a href="#p7-2">§ 7. Judgment in Lean: determining and reflective</a></li></ol></div></div>
 <h1 id="vorrede-preface">Vorrede / Preface<a class="anchor" href="#vorrede-preface" aria-hidden="true">¶</a></h1>
 <p><em>Kritik der Urtheilskraft für künstliche Intelligenz</em>
 <em>Critique of Judgment for AI</em></p>
@@ -50,6 +50,46 @@
 <li><strong>Die Bedingung des Scheiterns:</strong> Kann gezeigt werden, daß ein künstliches System das Princip seiner Ordnung selbst setzt und es als bloß leitend, nicht als bestimmend gebraucht, ohne daß eine von außen gegebene Zielfunction oder ein von außen gegebenes Bewerthungssignal die Auswahl des Allgemeinen entscheidet, so ist die Grundbehauptung widerlegt, und das System wäre der reflectirenden Urtheilskraft näher, als hier angenommen. Läßt sich dagegen in jedem Falle zeigen, daß die Wahl des Allgemeinen durch eine solche äußere Vorgabe entschieden wird, so ist die Behauptung bestätigt.</li>
 </ul>
 <p>Der Plan der Ausführung folgt dem Werk: zuerst die ästhetische Urtheilskraft mit dem interesselosen Wohlgefallen, der Zweckmäßigkeit ohne Zweck, dem Erhabenen und dem Genie; dann die teleologische Urtheilskraft mit dem Naturzweck, dem Unterschied von Maschine und organisirtem Wesen und dem bloß regulativen Gebrauch der Zweckbetrachtung.</p>
+<h2 id="p7">§ 7. Die Urtheilskraft in Lean: bestimmend und reflectirend<a class="anchor" href="#p7" aria-hidden="true">¶</a></h2>
+<p>Auf die Weisung Drew Arrowoods, die Argumente auch in Lean zu formuliren, sind die Unterscheidungen dieser Kritik in reinem Lean 4 (Fassung 4.37.1, ohne Mathlib) niedergeschrieben und vom Beweisprüfer angenommen worden. Die Dateien liegen unter <a href="https://github.com/drewarrowood/kant-critique-of-judgment-ai/blob/main/lean/README.md">lean/</a>. Vorausgeschickt sei, was eine solche Formulirung leisten kann und was nicht. Lean prüft, ob ein Satz aus den angegebenen Voraussetzungen folgt; es prüft nicht, ob die Voraussetzungen wahr sind. Darum sind nach R5 alle Brücken zwischen dem Kantischen Begriff und dem formalen Modell als Felder einer Struktur oder als Parameter eines Satzes hingeschrieben, so daß man sie lesen, bestreiten und den Satz damit zu Fall bringen kann. Kein Satz enthält ein sorry, und keine Behauptung über die Urtheilskraft ist als axiom eingeschmuggelt.</p>
+<p>Die bestimmende Urtheilskraft wird als Function dargestellt, deren Regel ein Parameter ist:</p>
+<pre><code class="language-lean">def determining {P : Type} (allgemein : P → Prop) (besonderes : P) : Prop :=
+  allgemein besonderes
+
+theorem determining_applies_given_rule {P : Type} (regel : P → Prop) (x : P) :
+    determining regel x ↔ regel x := Iff.rfl
+</code></pre>
+<p>Die Regel allgemein steht vor dem Fall besonderes fest; das Urtheil sagt nur, ob der Fall unter sie fällt (AA V 179:19–21, L951–953). Der Satz determining_applies_given_rule ist eine bloße Entfaltung der Definition und sagt nichts Tieferes; er zeigt nur, daß hier nichts außer der gegebenen Regel entscheidet.</p>
+<p>Eine geschlossene bestimmende Nachschlagetafel ist eine endliche Liste von Paaren aus Fall und Allgemeinem, die vorliegt, bevor geurtheilt wird:</p>
+<pre><code class="language-lean">structure LookupTable (P U : Type) where
+  entries : List (P × U)
+
+structure Reflective (P U : Type) where
+  sucht : P → Option U
+  regulativ : Bool
+  regulativ_nur : regulativ = true
+
+def ReducedToTable {P U : Type} [DecidableEq P] (r : Reflective P U)
+    (t : LookupTable P U) : Prop :=
+  ∀ x, r.sucht x = t.lookup x
+</code></pre>
+<p>Die reflectirende Urtheilskraft hat „nur das Besondere gegeben, wozu sie das Allgemeine finden soll“ (AA V 179:24–26, L956–958). Im Modell ist sucht das Verfahren, das zum gegebenen Besonderen ein Allgemeines vorschlägt, und regulativ_nur hält fest, daß das leitende Princip nur zum Reflectiren dient. Die Brücke ReducedToTable sagt, was es heißt, ein solches Verfahren auf eine Tafel zurückzuführen: es antwortet auf jeden Fall so, wie die vorher feststehende Tafel antwortet.</p>
+<p>Daraus folgen zwei Sätze:</p>
+<pre><code class="language-lean">theorem reduced_answer_is_preset {P U : Type} [DecidableEq P]
+    (r : Reflective P U) (t : LookupTable P U) (h : ReducedToTable r t)
+    (x : P) (u : U) (hx : r.sucht x = some u) :
+    ∃ k, (k, u) ∈ t.entries
+
+theorem not_reduced_of_more_answers {P U : Type} [DecidableEq P] [DecidableEq U]
+    (r : Reflective P U) (t : LookupTable P U)
+    (xs : List P)
+    (_hdef : ∀ x ∈ xs, (r.sucht x).isSome)
+    (hdistinct : (xs.filterMap r.sucht).Nodup)
+    (hmore : t.entries.length &lt; (xs.filterMap r.sucht).length) :
+    ¬ ReducedToTable r t
+</code></pre>
+<p>Der erste Satz sagt: Ist das Verfahren auf eine Tafel zurückgeführt, so steht jede seiner Antworten schon als Eintrag in dieser Tafel. Das Allgemeine ist dann nicht zu dem Besonderen gefunden, sondern anderwärts hergenommen, „weil sie sonst bestimmende Urtheilskraft sein würde“ (AA V 180:12–13, L982–983). Der zweite Satz sagt: Giebt ein Verfahren auf einer Liste von Fällen lauter verschiedene Antworten, und sind es mehr, als die Tafel Einträge hat, so kann es nicht auf diese Tafel zurückgeführt werden. Eine geschlossene Tafel ist durch das erschöpft, was in ihr schon steht.</p>
+<p>Die Grenze dieser Formalisirung ist offen zu nennen. Sie beweist nicht, daß ein lernendes System reflectirend urtheilt oder nicht. Eine gelernte Function ist selbst endlich dargestellt, und man könnte sie eine sehr große Tafel nennen. Der Satz trifft nur Tafeln, deren Einträge vor den Fällen feststehen; ob die Gewichte eines Modells, die erst aus den Fällen entstehen, in diesem Sinne »vorher feststehen«, ist keine Frage, die Lean entscheidet, sondern die Frage des § 6. Ferner ist die Logik, in der dies geschrieben ist, nicht die Logik von 1790. Abhängige Typen, Quantoren über beliebige Typen und Listen als endliche Folgen gehören der Logik nach Frege an; die Tafel der Urtheile in der <em>Kritik der reinen Vernunft</em> kann Beziehungen zwischen mehreren Gliedern nicht eigens ausdrücken (R3). Die Formulirung ist also ein Werkzeug, das nach Kant entstanden ist, und sie wird als solches gebraucht, nicht als Beweis, daß Kant sie besessen hätte (R1).</p>
 <hr>
 <h1 id="preface">Preface<a class="anchor" href="#preface" aria-hidden="true">¶</a></h1>
 <h2 id="p1-2">§ 1. The third critical enterprise and the question of judgment<a class="anchor" href="#p1-2" aria-hidden="true">¶</a></h2>
@@ -82,6 +122,46 @@
 <li><strong>The condition of failure:</strong> If it can be shown that an artificial system itself posits the principle of its ordering and uses it as merely guiding, not as determining, without an objective function given from outside or an evaluation signal given from outside deciding the selection of the universal, then the core thesis is refuted, and the system would be closer to reflective judgment than is assumed here. If, on the contrary, it can be shown in every case that the choice of the universal is decided by such an external prescription, then the thesis is confirmed.</li>
 </ul>
 <p>The plan of execution follows the work: first aesthetic judgment, with disinterested pleasure, purposiveness without purpose, the sublime, and genius; then teleological judgment, with the natural purpose, the difference between machine and organized being, and the merely regulative use of the consideration of purposes.</p>
+<h2 id="p7-2">§ 7. Judgment in Lean: determining and reflective<a class="anchor" href="#p7-2" aria-hidden="true">¶</a></h2>
+<p>On Drew Arrowood's instruction to formulate the arguments in Lean as well, the distinctions of this Critique have been written down in pure Lean 4 (version 4.37.1, without Mathlib) and accepted by the proof checker. The files are under <a href="https://github.com/drewarrowood/kant-critique-of-judgment-ai/blob/main/lean/README.md">lean/</a>. Let it be said in advance what such a formulation can accomplish and what it cannot. Lean checks whether a proposition follows from the stated premises; it does not check whether the premises are true. Therefore, following R5, all bridges between the Kantian concept and the formal model are written as fields of a structure or as parameters of a theorem, so that one can read them, dispute them, and thereby bring the theorem down. No theorem contains a sorry, and no claim about judgment is smuggled in as an axiom.</p>
+<p>Determining judgment is represented as a function whose rule is a parameter:</p>
+<pre><code class="language-lean">def determining {P : Type} (allgemein : P → Prop) (besonderes : P) : Prop :=
+  allgemein besonderes
+
+theorem determining_applies_given_rule {P : Type} (regel : P → Prop) (x : P) :
+    determining regel x ↔ regel x := Iff.rfl
+</code></pre>
+<p>The rule allgemein is fixed before the case besonderes; the judgment says only whether the case falls under it (AA V 179:19–21, L951–953). The theorem determining_applies_given_rule is a mere unfolding of the definition and says nothing deeper; it only shows that nothing besides the given rule decides here.</p>
+<p>A closed determining lookup table is a finite list of pairs of case and universal, present before judging takes place:</p>
+<pre><code class="language-lean">structure LookupTable (P U : Type) where
+  entries : List (P × U)
+
+structure Reflective (P U : Type) where
+  sucht : P → Option U
+  regulativ : Bool
+  regulativ_nur : regulativ = true
+
+def ReducedToTable {P U : Type} [DecidableEq P] (r : Reflective P U)
+    (t : LookupTable P U) : Prop :=
+  ∀ x, r.sucht x = t.lookup x
+</code></pre>
+<p>Reflective judgment has "only the particular be given for which the universal has to be found" (Bernard, L1784–1785). In the model sucht is the procedure that proposes a universal for the given particular, and regulativ_nur records that the guiding principle serves only for reflecting. The bridge ReducedToTable says what it means to reduce such a procedure to a table: it answers every case as the previously fixed table answers.</p>
+<p>From this two theorems follow:</p>
+<pre><code class="language-lean">theorem reduced_answer_is_preset {P U : Type} [DecidableEq P]
+    (r : Reflective P U) (t : LookupTable P U) (h : ReducedToTable r t)
+    (x : P) (u : U) (hx : r.sucht x = some u) :
+    ∃ k, (k, u) ∈ t.entries
+
+theorem not_reduced_of_more_answers {P U : Type} [DecidableEq P] [DecidableEq U]
+    (r : Reflective P U) (t : LookupTable P U)
+    (xs : List P)
+    (_hdef : ∀ x ∈ xs, (r.sucht x).isSome)
+    (hdistinct : (xs.filterMap r.sucht).Nodup)
+    (hmore : t.entries.length &lt; (xs.filterMap r.sucht).length) :
+    ¬ ReducedToTable r t
+</code></pre>
+<p>The first theorem says: if the procedure is reduced to a table, every one of its answers already stands as an entry in that table. The universal is then not found for the particular, but taken from elsewhere, "because then it would be the determinant Judgement" (Bernard, L1806–1807). The second theorem says: if a procedure gives pairwise different answers on a list of cases, and there are more of them than the table has entries, it cannot be reduced to this table. A closed table is exhausted by what already stands in it.</p>
+<p>The limit of this formalization is to be named openly. It does not prove that a learning system judges reflectively or not. A learned function is itself finitely represented, and one could call it a very large table. The theorem touches only tables whose entries are fixed before the cases; whether the weights of a model, which arise only from the cases, are "fixed beforehand" in this sense is not a question Lean decides, but the question of § 6. Further, the logic in which this is written is not the logic of 1790. Dependent types, quantifiers over arbitrary types, and lists as finite sequences belong to logic after Frege; the table of judgments in the <em>Critique of Pure Reason</em> cannot express relations between several terms in their own right (R3). The formulation is therefore a tool that arose after Kant, and it is used as such, not as proof that Kant possessed it (R1).</p>
 <hr>
 <h2 id="hinweis-zu-den-anfuehrungen-note-on-citations">Hinweis zu den Anführungen / Note on citations<a class="anchor" href="#hinweis-zu-den-anfuehrungen-note-on-citations" aria-hidden="true">¶</a></h2>
 <p>Alle deutschen Anführungen wurden am 20. December 2026 maschinell wortgetreu gegen <code>/workspace/kant-seed/sources/</code> geprüft. Die Akademie-Stellen der <em>Kritik der Urtheilskraft</em> werden nach den eingebetteten Marken <code>|Seite.Zeile|</code> der Gutenberg-Ausgabe Nr. 55925 berechnet; „L“ bezeichnet die Zeile der gespeicherten Datei. Hervorhebungen der Vorlage (<code>=</code>, <code>_</code>, <code>+</code>) sind in den Anführungen weggelassen oder als Auszeichnung wiedergegeben. Englische Anführungen in geraden Anführungszeichen, die Bernard zugeschrieben sind, stammen aus <code>en-kdu-bernard-pg48433.txt</code>; alle übrigen englischen Wiedergaben sind eigene Übersetzung (<em>own translation</em>). Keine A/B-Randpaginierung der <em>Kritik der reinen Vernunft</em> wird als geprüft ausgegeben (Hg2). Merediths Übersetzung wurde nie gesucht; Bernard liegt vor.</p>

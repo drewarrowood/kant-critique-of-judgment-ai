@@ -65,6 +65,96 @@ Die Behauptung dieses Theils lautet: *Ein erzeugendes System, das auf Bewerthung
 - **Die behauptete nothwendige Bedingung:** Das Geschmacksurtheil ist ein Wohlgefallen „ohne alles Interesse“ (AA V 204:21, L1828) und erhebt „Anspruch auf subjective Allgemeinheit“ (AA V 211:36, L2149) ohne Begriff; das Genie bringt hervor, „wozu sich keine bestimmte Regel geben läßt“ (AA V 307:34, L6185), und seine Producte sind exemplarisch, „selbst nicht durch Nachahmung entsprungen“ (AA V 307:38, L6190).
 - **Die Bedingung des Scheiterns:** Wenn gezeigt werden kann, daß ein erzeugendes System Ausgaben hervorbringt, die von urtheilenden Betrachtern ohne Rücksicht auf ihre Existenz und ihren Nutzen als schön beurtheilt werden und die späteren Werken als Richtmaß dienen, und daß diese Ausgaben nicht durch Nachbildung der Stilvertheilung der Trainingsdaten und nicht durch Optimirung auf Beifall hervorgebracht wurden, sondern durch eine Ordnung, die das System sich selbst giebt, dann ist die Behauptung widerlegt. Läßt sich dagegen zeigen, daß die als schön beurtheilten Ausgaben stets durch Nachbildung oder durch Optimirung auf Beifall erklärt werden können, so ist sie bestätigt.
 
+## § 8. Die ästhetische Urtheilskraft in Lean
+
+In [lean/Aesthetik.lean](../lean/Aesthetik.lean) sind die vier Momente des Geschmacksurtheils als Strukturen dargestellt. Jedes Moment trägt seine Bedingung als Feld, das erfüllt sein muß, damit die Struktur gebildet werden kann:
+
+```lean
+structure Disinterested (J : Type) where
+  urtheil : J
+  haengtAnExistenz : J → Bool
+  ohneInteresse : haengtAnExistenz urtheil = false
+
+structure SubjectiveUniversal (J : Type) where
+  urtheil : J
+  sinntJedermannAn : J → Bool
+  aufBegriffGegruendet : J → Bool
+  allgemein : sinntJedermannAn urtheil = true
+  ohneBegriff : aufBegriffGegruendet urtheil = false
+```
+
+Das erste Moment verlangt ein Wohlgefallen „ohne alles Interesse“ (AA V 204:21, L1828), also eines, das nicht an der Existenz des Gegenstandes hängt. Das zweite verlangt ein allgemeines Wohlgefallen „ohne Begriffe“ (AA V 211:08, L2118). Das dritte, PurposivenessWithoutPurpose, verlangt eine „Zweckmäßigkeit ohne Zweck“ (AA V 226:27, L2765), ohne angegebenen bestimmten Zweck; das vierte, ExemplaryNecessity, eine exemplarische Geltung, die nicht aus einer Regel abgeleitet ist. Das Geschmacksurtheil JudgmentOfTaste faßt alle vier auf dasselbe Urtheil zusammen.
+
+Ein Beweis aus einem bestimmten Begriff wird so dargestellt:
+
+```lean
+structure ConceptProof (J : Type) (aufBegriff ausRegel : J → Bool) where
+  urtheil : J
+  begriff : String
+  gruendet : aufBegriff urtheil = true
+  abgeleitet : ausRegel urtheil = true
+
+theorem taste_not_concept_proof {J : Type} (t : JudgmentOfTaste J)
+    (ausRegel : J → Bool)
+    (c : ConceptProof J t.quantitaet.aufBegriffGegruendet ausRegel)
+    (same : c.urtheil = t.urtheil) : False
+```
+
+Der Satz taste_not_concept_proof zeigt: Bezieht sich ein Begriffsbeweis auf dasselbe Urtheil und auf dasselbe Merkmal »auf einen Begriff gegründet« wie das zweite Moment, so kann dieses Urtheil nicht zugleich ein Geschmacksurtheil sein. Die Brücke ist gruendet: daß eine Ableitung aus einem Begriff das Urtheil auf diesen Begriff gründet. Wer das bestreitet, bestreitet den Satz. Damit ist formal ausgedrückt, warum das Geschmacksurtheil nicht deductiv aus einem bestimmten Begriff gewonnen werden kann.
+
+Die Bewerthungszahl eines künstlichen Systems ist eine Rubrik, die vor der Ausgabe feststeht, mit einer Zahl:
+
+```lean
+structure RewardScore (J : Type) where
+  ausgabe : J
+  rubrik : String
+  werth : Nat
+
+structure ScoreIsDeterminateRubric {J : Type} (s : RewardScore J)
+    (aufBegriff : J → Bool) (anExistenz : J → Bool) where
+  ausRubrik : aufBegriff s.ausgabe = true
+  misstWirkung : anExistenz s.ausgabe = true
+
+theorem score_not_taste {J : Type} (s : RewardScore J)
+    (anExistenz : J → Bool)
+    (t : JudgmentOfTaste J)
+    (b : ScoreIsDeterminateRubric s t.quantitaet.aufBegriffGegruendet anExistenz)
+    (same : t.urtheil = s.ausgabe) : False
+```
+
+Die Brücke ScoreIsDeterminateRubric ist die eigentliche Behauptung: daß die Zahl aus der Rubrik abgeleitet ist und die Wirkung der Ausgabe mißt. Nur wenn sie gilt, folgt score_not_taste, daß die bewerthete Ausgabe kein Geschmacksurtheil ist; und score_not_disinterested zeigt dasselbe schon vom ersten Moment her. Ohne die Brücke folgt nichts. Es bleibt denkbar, daß eine Ausgabe eine Zahl erhält und dennoch ohne Interesse und ohne Begriff gefällt; dann wäre die Zahl ein begleitendes Maß, nicht der Bestimmungsgrund. Das Modell im Anhang der Datei zeigt, daß die Bedingungen des ersten Moments erfüllbar sind, wenn die Brücke fehlt. So bleibt der Satz widerlegbar: Wer eine ästhetische Bewerthungszahl vorweist, die nicht aus einer Rubrik abgeleitet ist und nicht die Wirkung mißt, hat die Voraussetzung des Satzes aufgehoben (R5).
+
+Das Mathematisch-Erhabene beruht auf dem Unterschied zweier Handlungen der Einbildungskraft, „=Auffassung= (_apprehensio_) und =Zusammenfassung= (_comprehensio aesthetica_)“ (AA V 251:33–34, L3823–3824). Die logische Größenschätzung geht „ungehindert ins Unendliche“ (AA V 254:16–17, L3924–3925); aber „in der Zusammenfassung ist ein Größtes, über welches sie nicht hinauskommen kann“ (AA V 252:07–08, L3833–3834).
+
+```lean
+def comprehensioLogica (n : Nat) : Nat := n
+
+theorem logical_unbounded (n : Nat) : comprehensioLogica n < comprehensioLogica (n + 1) :=
+  Nat.lt_succ_self n
+
+structure AestheticBound where
+  groesstes : Nat
+
+theorem no_bound_exhausts (b : AestheticBound) :
+    ∃ n, b.groesstes < comprehensioLogica n :=
+  ⟨b.groesstes + 1, Nat.lt_succ_self _⟩
+
+theorem every_bound_exceeded : ∀ g : Nat, ∃ n, g < comprehensioLogica n :=
+  fun g => ⟨g + 1, Nat.lt_succ_self _⟩
+```
+
+comprehensioLogica stellt die logische Zusammenfassung durch Zahlbegriffe dar, die zu jeder Größe eine größere erreicht. AestheticBound ist eine endliche Schranke der ästhetischen Zusammenfassung; sie ist ein Parameter. Der Satz no_bound_exhausts sagt, daß jenseits jeder solchen Schranke eine Größe liegt, die logisch noch begriffen werden kann. gap_persists_for_larger_bound sagt, daß dies auch für jede größere Schranke gilt. Was Lean hier nicht darstellt, ist das Gefühl selbst: die Unlust und die Achtung, in der das Gemüth seine übersinnliche Bestimmung fühlt. Es stellt nur die Lücke zwischen der unbeschränkten Reihe und jeder endlichen Zusammenfassung dar. Auch hier gilt: die natürlichen Zahlen als unendlicher Typ und der Allquantor über Schranken gehören der späteren Mathematik an; Kant dachte die Reihe als fortschreitende Synthesis (R3).
+
+## § 9. Anmerkung über neuere Begriffe von Raum und Zeit: das Mathematisch-Erhabene und der kosmische Maßstab
+
+Die Vernunft fordert Totalität, und sie nimmt „selbst das Unendliche (Raum und verflossene Zeit) von dieser Forderung nicht aus“ (AA V 254:24, L3933). Seit 1790 haben sich die Begriffe von Raum und Zeit verändert. Die Geometrie ist nicht mehr allein die Euklidische; die Raumzeit der allgemeinen Relativitätstheorie ist gekrümmt, und ihre Krümmung hängt von der Vertheilung der Materie ab; die Welt wird als sich ausdehnend beschrieben, und es giebt Horizonte, jenseits deren kein Licht uns erreichen kann. Diese Veränderungen sind hier nicht angeführt, weil die einschlägigen Schriften nicht auf der Arbeitsplatte liegen; sie werden nur nach ihrem allgemein bekannten Inhalt genannt.
+
+Was folgt daraus für das Erhabene? Der kosmische Maßstab vertieft das Scheitern der ästhetischen Zusammenfassung. Schon der Erddurchmesser ist eine Größe, deren „Auffassung zwar, aber nicht die Zusammenfassung in eine Anschauung der Einbildungskraft“ möglich ist (AA V 254:13–15, L3920–3922). Entfernungen von Milliarden Lichtjahren, die Ausdehnung des beobachtbaren Weltalls und die Zeiträume seiner Geschichte liegen noch weiter jenseits jedes Grundmaßes, das die Einbildungskraft in eine Anschauung zusammenfassen könnte. Die Lücke, die no_bound_exhausts darstellt, wird durch größere Maßstäbe nicht geschlossen, sondern nur weiter aufgethan.
+
+Aber zwei Unterschiede bleiben bestehen. Erstens ist die mathematische Darstellung einer gekrümmten Raumzeit eine Leistung der logischen Größenschätzung und der Begriffe; sie kann Größen behandeln, die keine Anschauung zusammenfaßt. Daß die Einbildungskraft scheitert, hindert den Verstand nicht, zu rechnen. Zweitens bleibt das Erhabene nicht im Gegenstand. Auch ein Horizont des Weltalls ist nicht an sich erhaben; „die wahre Erhabenheit nur im Gemüthe des Urtheilenden“ muß gesucht werden (AA V 256:11–12, L4002–4003). Die neuere Physik liefert größere Gegenstände der Auffassung, aber sie verändert nicht den Ort, an dem das Erhabene liegt.
+
+Endlich ist zu erinnern, daß die transscendentale Ästhetik der ersten Kritik den Raum als Form der äußeren Anschauung an die Euklidische Geometrie band. Diese Bindung ist durch die nichteuklidische Geometrie überholt worden; ich darf nicht vorgeben, sie habe unversehrt überstanden (Nw1). Die Lehre vom Erhabenen hängt an dieser Bindung nicht. Sie handelt nicht davon, welche Geometrie dem Raum zukommt, sondern davon, daß jede sinnliche Zusammenfassung ein Größtes hat, während die Vernunft Totalität fordert. Diese Unterscheidung bleibt, auch wenn der Raum nicht euklidisch ist.
+
 ---
 
 # Aesthetic Judgment
@@ -126,6 +216,96 @@ The thesis of this part reads: *A generative system optimized for evaluations, a
 - **The given:** a generative system that learns from existing works and from human evaluations and produces outputs that viewers judge to be beautiful.
 - **The claimed necessary condition:** The judgment of taste is a pleasure "without any interest" (own translation; AA V 204:21, L1828) and raises a "claim to subjective universality" (own translation; AA V 211:36, L2149) without a concept; genius produces that "for which no definite rule can be given" (own translation; AA V 307:34, L6185), and its products are exemplary, not themselves arisen through imitation (own translation; AA V 307:38, L6190).
 - **The condition of failure:** If it can be shown that a generative system produces outputs that judging viewers judge beautiful without regard to their existence and usefulness, and that serve later works as a standard, and that these outputs were produced neither by reproducing the style distribution of the training data nor by optimization for approval, but by an order that the system gives itself, then the thesis is refuted. If, on the contrary, it can be shown that the outputs judged beautiful can always be explained by reproduction or by optimization for approval, then it is confirmed.
+
+## § 8. Aesthetic judgment in Lean
+
+In [lean/Aesthetik.lean](../lean/Aesthetik.lean) the four moments of the judgment of taste are represented as structures. Each moment carries its condition as a field that must be satisfied for the structure to be formed:
+
+```lean
+structure Disinterested (J : Type) where
+  urtheil : J
+  haengtAnExistenz : J → Bool
+  ohneInteresse : haengtAnExistenz urtheil = false
+
+structure SubjectiveUniversal (J : Type) where
+  urtheil : J
+  sinntJedermannAn : J → Bool
+  aufBegriffGegruendet : J → Bool
+  allgemein : sinntJedermannAn urtheil = true
+  ohneBegriff : aufBegriffGegruendet urtheil = false
+```
+
+The first moment requires a satisfaction "without any interest" (own translation; AA V 204:21, L1828), that is, one that does not depend on the existence of the object. The second requires a universal satisfaction "without concepts" (own translation; AA V 211:08, L2118). The third, PurposivenessWithoutPurpose, requires a purposiveness without purpose (own translation; AA V 226:27, L2765), without a stated definite purpose; the fourth, ExemplaryNecessity, an exemplary validity not derived from a rule. The judgment of taste JudgmentOfTaste combines all four on the same judgment.
+
+A proof from a determinate concept is represented thus:
+
+```lean
+structure ConceptProof (J : Type) (aufBegriff ausRegel : J → Bool) where
+  urtheil : J
+  begriff : String
+  gruendet : aufBegriff urtheil = true
+  abgeleitet : ausRegel urtheil = true
+
+theorem taste_not_concept_proof {J : Type} (t : JudgmentOfTaste J)
+    (ausRegel : J → Bool)
+    (c : ConceptProof J t.quantitaet.aufBegriffGegruendet ausRegel)
+    (same : c.urtheil = t.urtheil) : False
+```
+
+The theorem taste_not_concept_proof shows: if a conceptual proof refers to the same judgment and to the same mark "based on a concept" as the second moment, then this judgment cannot at the same time be a judgment of taste. The bridge is gruendet: that a derivation from a concept bases the judgment on this concept. Whoever disputes this disputes the theorem. This formally expresses why the judgment of taste cannot be obtained deductively from a determinate concept.
+
+The score of an artificial system is a rubric, fixed before the output, together with a number:
+
+```lean
+structure RewardScore (J : Type) where
+  ausgabe : J
+  rubrik : String
+  werth : Nat
+
+structure ScoreIsDeterminateRubric {J : Type} (s : RewardScore J)
+    (aufBegriff : J → Bool) (anExistenz : J → Bool) where
+  ausRubrik : aufBegriff s.ausgabe = true
+  misstWirkung : anExistenz s.ausgabe = true
+
+theorem score_not_taste {J : Type} (s : RewardScore J)
+    (anExistenz : J → Bool)
+    (t : JudgmentOfTaste J)
+    (b : ScoreIsDeterminateRubric s t.quantitaet.aufBegriffGegruendet anExistenz)
+    (same : t.urtheil = s.ausgabe) : False
+```
+
+The bridge ScoreIsDeterminateRubric is the real claim: that the score is derived from the rubric and measures the effect of the output. Only if it holds does score_not_taste follow, that the scored output is not a judgment of taste; and score_not_disinterested shows the same from the first moment alone. Without the bridge nothing follows. It remains conceivable that an output receives a score and yet pleases without interest and without a concept; then the score would be an accompanying measure, not the determining ground. The model in the file shows that the conditions of the first moment are satisfiable when the bridge is absent. Thus the theorem remains refutable: whoever exhibits an aesthetic score that is not derived from a rubric and does not measure the effect has removed the premise of the theorem (R5).
+
+The mathematical sublime rests on the difference between two operations of the imagination, apprehension (_apprehensio_) and comprehension (_comprehensio aesthetica_) (own translation; AA V 251:33–34, L3823–3824). The logical estimation of magnitude "goes on without hindrance to infinity" (Bernard, L4368–4369); but "in comprehension there is a maximum beyond which it cannot go" (Bernard, L4277–4278).
+
+```lean
+def comprehensioLogica (n : Nat) : Nat := n
+
+theorem logical_unbounded (n : Nat) : comprehensioLogica n < comprehensioLogica (n + 1) :=
+  Nat.lt_succ_self n
+
+structure AestheticBound where
+  groesstes : Nat
+
+theorem no_bound_exhausts (b : AestheticBound) :
+    ∃ n, b.groesstes < comprehensioLogica n :=
+  ⟨b.groesstes + 1, Nat.lt_succ_self _⟩
+
+theorem every_bound_exceeded : ∀ g : Nat, ∃ n, g < comprehensioLogica n :=
+  fun g => ⟨g + 1, Nat.lt_succ_self _⟩
+```
+
+comprehensioLogica represents logical comprehension by concepts of number, which reaches a greater magnitude for every magnitude. AestheticBound is a finite bound of aesthetic comprehension; it is a parameter. The theorem no_bound_exhausts says that beyond every such bound lies a magnitude that can still be conceived logically. gap_persists_for_larger_bound says that this holds for every larger bound as well. What Lean does not represent here is the feeling itself: the displeasure and the respect in which the mind feels its supersensible destination. It represents only the gap between the unbounded series and every finite comprehension. Here too: the natural numbers as an infinite type and the universal quantifier over bounds belong to later mathematics; Kant thought of the series as a progressive synthesis (R3).
+
+## § 9. Remark on newer concepts of space and time: the mathematical sublime and the cosmic scale
+
+Reason demands totality, and it does not even exempt the infinite (space and past time) from this requirement (own translation; AA V 254:24, L3933). Since 1790 the concepts of space and time have changed. Geometry is no longer Euclidean alone; the spacetime of general relativity is curved, and its curvature depends on the distribution of matter; the universe is described as expanding, and there are horizons beyond which no light can reach us. These changes are not quoted here, because the relevant writings are not on disk; they are named only by their generally known content.
+
+What follows from this for the sublime? The cosmic scale deepens the failure of aesthetic comprehension. Even the diameter of the earth is a magnitude of which apprehension is indeed possible, but not comprehension in an intuition of the imagination (own translation; AA V 254:13–15, L3920–3922). Distances of billions of light-years, the extent of the observable universe, and the periods of its history lie still further beyond any fundamental measure that the imagination could comprehend in one intuition. The gap represented by no_bound_exhausts is not closed by larger scales, but only opened wider.
+
+But two distinctions remain. First, the mathematical representation of a curved spacetime is an achievement of logical estimation of magnitude and of concepts; it can treat magnitudes that no intuition comprehends. That the imagination fails does not prevent the understanding from calculating. Second, the sublime still does not lie in the object. Even a horizon of the universe is not sublime in itself; "true sublimity must be sought only in the mind of the [subject] judging" (Bernard, L4441–4442). Newer physics supplies larger objects of apprehension, but it does not change the place where the sublime lies.
+
+Finally, it must be recalled that the Transcendental Aesthetic of the first Critique tied space, as the form of outer intuition, to Euclidean geometry. This tie has been superseded by non-Euclidean geometry; I may not pretend that it survived unscathed (Nw1). The doctrine of the sublime does not depend on this tie. It is not about which geometry belongs to space, but about the fact that every sensible comprehension has a maximum, while reason demands totality. This distinction remains even if space is not Euclidean.
 
 ---
 

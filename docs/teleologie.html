@@ -13,7 +13,7 @@
 <nav class="site" aria-label="Inhalt / Contents"><a href="index.html">Übersicht · Overview</a><a href="vorrede.html">Vorrede · Preface</a><a href="architektonik.html">Architektonik · Architectonic</a><a href="rules.html">Regeln · Rules</a><a href="sources.html">Quellen · Sources</a><a href="https://github.com/drewarrowood/kant-critique-of-judgment-ai">GitHub</a></nav>
 </div></header>
 <main>
-<div class="toc"><strong>Inhalt · Contents</strong><div class="cols"><ol><li><a href="#p1">§ 1. Der Naturzweck und das organisirte Wesen</a></li><li><a href="#p2">§ 2. Die Uhr und die Maschine</a></li><li><a href="#p3">§ 3. Regulativ, nicht constitutiv: das „als ob“</a></li><li><a href="#p4">§ 4. Ziele, Handlungsmacht und Ausrichtung künstlicher Systeme</a></li><li><a href="#p5">§ 5. Die teleologischen Principien von 1788</a></li><li><a href="#p6">§ 6. Fehlschlagstest der teleologischen Urtheilskraft</a></li></ol><ol><li><a href="#p1-2">§ 1. The natural purpose and the organized being</a></li><li><a href="#p2-2">§ 2. The watch and the machine</a></li><li><a href="#p3-2">§ 3. Regulative, not constitutive: the "as if"</a></li><li><a href="#p4-2">§ 4. Goals, agency, and the alignment of artificial systems</a></li><li><a href="#p5-2">§ 5. The teleological principles of 1788</a></li><li><a href="#p6-2">§ 6. Test of failure for teleological judgment</a></li></ol></div></div>
+<div class="toc"><strong>Inhalt · Contents</strong><div class="cols"><ol><li><a href="#p1">§ 1. Der Naturzweck und das organisirte Wesen</a></li><li><a href="#p2">§ 2. Die Uhr und die Maschine</a></li><li><a href="#p3">§ 3. Regulativ, nicht constitutiv: das „als ob“</a></li><li><a href="#p4">§ 4. Ziele, Handlungsmacht und Ausrichtung künstlicher Systeme</a></li><li><a href="#p5">§ 5. Die teleologischen Principien von 1788</a></li><li><a href="#p6">§ 6. Fehlschlagstest der teleologischen Urtheilskraft</a></li><li><a href="#p7">§ 7. Die teleologische Urtheilskraft in Lean</a></li><li><a href="#p8">§ 8. Anmerkung über neuere Begriffe der Zeit: tiefe Entwicklungszeit, Zeitpfeil und Selbstorganisation</a></li></ol><ol><li><a href="#p1-2">§ 1. The natural purpose and the organized being</a></li><li><a href="#p2-2">§ 2. The watch and the machine</a></li><li><a href="#p3-2">§ 3. Regulative, not constitutive: the "as if"</a></li><li><a href="#p4-2">§ 4. Goals, agency, and the alignment of artificial systems</a></li><li><a href="#p5-2">§ 5. The teleological principles of 1788</a></li><li><a href="#p6-2">§ 6. Test of failure for teleological judgment</a></li><li><a href="#p7-2">§ 7. Teleological judgment in Lean</a></li><li><a href="#p8-2">§ 8. Remark on newer concepts of time: deep evolutionary time, the arrow of time, and self-organization</a></li></ol></div></div>
 <h1 id="teleologische-urtheilskraft-teleological-judgment">Teleologische Urtheilskraft / Teleological Judgment<a class="anchor" href="#teleologische-urtheilskraft-teleological-judgment" aria-hidden="true">¶</a></h1>
 <p><em>Kritik der Urtheilskraft für künstliche Intelligenz — Zweiter Theil</em>
 <em>Critique of Judgment for AI — Second Part</em></p>
@@ -49,6 +49,68 @@
 <li><strong>Die behauptete nothwendige Bedingung eines Naturzwecks:</strong> daß die Theile „von einander wechselseitig Ursache und Wirkung ihrer Form sind“ (AA V 373:18–19, L8768–8769) und daß das Wesen „in sich =bildende= Kraft“ besitzt (AA V 374:22–23, L8813–8814); und für den Status der Zweckbetrachtung: daß der Begriff eines Naturzwecks „ein regulativer Begriff für die reflectirende Urtheilskraft“ ist (AA V 375:40–41, L8862–8863).</li>
 <li><strong>Die Bedingung des Scheiterns:</strong> Wenn ein künstliches System gezeigt werden kann, dessen Theile einander wechselseitig hervorbringen, das sich selbst erhält, entwandte Theile von selbst ersetzt, sich aus eigener Kraft ausbessert und sich fortpflanzt, ohne daß die Ursache seiner Form außer ihm liegt, dann ist die erste Hälfte der Behauptung widerlegt. Wenn ferner gezeigt werden kann, daß die Zuschreibung eines Ziels an ein System mehr leistet als die Leitung der Nachforschung, nämlich eine Bestimmung des Systems selbst, die sich unabhängig von jeder Betrachtung des Beobachters nachweisen läßt, dann ist die zweite Hälfte widerlegt. Solange keines von beiden gezeigt ist, bleibt die Behauptung stehen.</li>
 </ul>
+<h2 id="p7">§ 7. Die teleologische Urtheilskraft in Lean<a class="anchor" href="#p7" aria-hidden="true">¶</a></h2>
+<p>In <a href="https://github.com/drewarrowood/kant-critique-of-judgment-ai/blob/main/lean/Teleologie.lean">lean/Teleologie.lean</a> wird ein Erzeugniß durch seine Theile und deren Abhängigkeit beschrieben. hervorgebracht i j sagt, daß Theil i den Theil j der Form nach hervorbringt; urheberVonAussen sagt, ob die Ursache der Form außer dem Dinge liegt.</p>
+<pre><code class="language-lean">structure Erzeugniss where
+  theile : Nat
+  hervorgebracht : Fin theile → Fin theile → Bool
+  urheberVonAussen : Bool
+
+def Wechselseitig (e : Erzeugniss) : Prop :=
+  ∀ j : Fin e.theile,
+    (∃ i : Fin e.theile, i ≠ j ∧ e.hervorgebracht i j = true) ∧
+    (∃ k : Fin e.theile, k ≠ j ∧ e.hervorgebracht j k = true)
+
+structure Naturzweck where
+  ding : Erzeugniss
+  wechselseitig : Wechselseitig ding
+  nichtVonAussen : ding.urheberVonAussen = false
+
+structure Artifact where
+  ding : Erzeugniss
+  vonAussen : ding.urheberVonAussen = true
+
+theorem artifact_not_naturzweck (a : Artifact) (n : Naturzweck) (same : n.ding = a.ding) :
+    False
+</code></pre>
+<p>Wechselseitig drückt die zweite Bedingung des Naturzwecks aus: die Theile sind „von einander wechselseitig Ursache und Wirkung ihrer Form“ (AA V 373:18–19, L8768–8769). Naturzweck verlangt außerdem, daß die Form nicht von einem äußeren Urheber herrührt; Artifact verlangt das Gegentheil, wie bei der Uhr, deren Ursache „außer ihr in einem Wesen“ liegt (AA V 374:12, L8803). Daraus folgt artifact_not_naturzweck: dasselbe Ding kann nicht zugleich Kunstproduct mit äußerem Urheber und Naturzweck sein.</p>
+<p>Die Datei enthält zwei Modelle. Die Uhr uhr hat drei Räder, deren keines ein anderes hervorbringt, und einen äußeren Urheber; uhr_nicht_wechselseitig zeigt, daß sie die Wechselseitigkeit nicht erfüllt. Das Modell organismus hat drei Theile, von denen jeder vom nächsten im Kreise hervorgebracht wird und den nächsten hervorbringt; organismus_wechselseitig zeigt, daß es die Bedingung erfüllt. Diese Modelle beweisen nicht, daß es Naturzwecke giebt. Sie zeigen nur, daß die Bedingungen nicht leer sind und daß die Uhr sie nicht erfüllt. Ob ein wirkliches Ding sie erfüllt, ist eine Frage der Beobachtung, nicht des Beweises.</p>
+<p>Die Antinomie wird durch den Unterschied des Gebrauchs dargestellt:</p>
+<pre><code class="language-lean">inductive Maxim where
+  | mechanism
+  | teleologie
+
+inductive Gebrauch where
+  | constitutiv
+  | regulativ
+
+def ConstitutiverWiderstreit (a b : ConstitutiveClaim) : Prop := a.maxim ≠ b.maxim
+
+theorem mechanismus_und_teleologie_constitutiv_widerstreiten :
+    ConstitutiverWiderstreit ⟨.mechanism⟩ ⟨.teleologie⟩ := by
+  intro h
+  exact Maxim.noConfusion h
+
+def RegulativVereinbar (_a _b : RegulativeMaxim) : Prop := True
+
+theorem mechanismus_und_teleologie_regulativ_vereinbar :
+    RegulativVereinbar ⟨.mechanism⟩ ⟨.teleologie⟩ := trivial
+</code></pre>
+<p>Werden Mechanism und Teleologie als constitutive Behauptungen genommen, die sagen, wie die Natur an sich sei, so widerstreiten sie einander. Werden sie als regulative Maximen genommen, die nur die Nachforschung leiten, so behaupten sie nichts, was einander ausschlösse, und sind vereinbar. Der Satz mechanismus_und_teleologie_regulativ_vereinbar ist allerdings so schwach, wie seine Definition RegulativVereinbar: diese setzt die Vereinbarkeit als True. Das ist ehrlich zu sagen. Der Satz drückt aus, daß regulative Maximen keinen Anspruch erheben, der widerstreiten könnte; er beweist nicht aus einem inhaltlichen Grunde, daß Mechanismus und Teleologie in der Forschung zusammen bestehen können. Der eigentliche Gedanke Kants ist, daß der Begriff eines Naturzwecks „ein regulativer Begriff für die reflectirende Urtheilskraft“ ist (AA V 375:40–41, L8862–8863), und daß die Teleologie, constitutiv gebraucht, nicht mehr der reflectirenden Urtheilskraft angehörte (AA V 360:36–361:05, L8287–8293).</p>
+<p>Der Sprung zur Physikotheologie wird durch eine Brücke gesperrt:</p>
+<pre><code class="language-lean">structure SchlussErlaubt (m : Maximengebrauch) (_p : Physikotheologie) : Prop where
+  constitutiv : m.gebrauch = .constitutiv
+
+theorem kein_sprung_vom_regulativen (m : Maximengebrauch) (p : Physikotheologie)
+    (hreg : m.gebrauch = .regulativ) : ¬ SchlussErlaubt m p
+</code></pre>
+<p>Die Brücke SchlussErlaubt sagt: ein Schluß von einer Maxime auf eine constitutive Behauptung über eine Weltursache ist nur erlaubt, wenn die Maxime selbst constitutiv gebraucht wird. Daraus folgt, daß von einer bloß regulativ gebrauchten teleologischen Maxime kein solcher Schluß erlaubt ist (N1/Hu2). Der Satz erlaubt_ist_nicht_bewiesen setzt hinzu, daß auch ein erlaubter Schluß nichts beweist: ob eine Weltursache nach Absichten anzunehmen sei, bleibt offen, und wir können darüber „weder bejahend noch verneinend, urtheilen“ (AA V 400:31, L9888). Auch hier ist die Brücke eine Voraussetzung, die man bestreiten kann; sie ist nicht als axiom verborgen.</p>
+<p>Die Logik ist auch hier die spätere. Die Quantoren über endliche Bereiche von Theilen (Fin) und die Entscheidung durch Fallunterscheidung gehören zur Logik nach Frege (R3).</p>
+<h2 id="p8">§ 8. Anmerkung über neuere Begriffe der Zeit: tiefe Entwicklungszeit, Zeitpfeil und Selbstorganisation<a class="anchor" href="#p8" aria-hidden="true">¶</a></h2>
+<p>Kant hielt es für ungereimt, „zu hoffen, daß noch etwa dereinst ein Newton aufstehen könne, der auch nur die Erzeugung eines Grashalms nach Naturgesetzen, die keine Absicht geordnet hat, begreiflich machen werde“ (AA V 400:17–19, L9873–9876). Diese Annahme ist durch die spätere Naturforschung erschüttert worden. Die Entwicklungslehre erklärt die Entstehung zweckmäßig gebauter Lebewesen durch Abänderung und Auswahl über sehr lange, geologische Zeiträume; was wie Absicht aussieht, kann das Ergebniß einer Geschichte sein, in der kein Entwurf vorlag. Die Zeit, die dafür nöthig ist, ist weit länger als die Zeiträume, die man 1790 der Erde zuschrieb. Dazu kommt die Thermodynamik: sie kennt einen Zeitpfeil, nach welchem abgeschlossene Vorgänge einem Ausgleich zustreben; und sie beschreibt offene Systeme, die fern vom Gleichgewicht gehalten werden und dabei geordnete Formen bilden. Ein Lebewesen ist ein solches offenes System; es erhält seine Form, indem es Stoff und Energie mit seiner Umgebung austauscht.</p>
+<p>Diese Lehren werden hier nicht angeführt, weil ihre Schriften nicht auf der Arbeitsplatte liegen; sie sind NOT YET FETCHED und werden nur nach ihrem allgemein bekannten Inhalt genannt. Dem Inhalt nach aber ist zu sagen: die Annahme, daß kein Newton des Grashalms kommen könne, ist nicht mehr zu halten, soweit sie die mechanische Erklärbarkeit organisirter Formen betrifft. Kant selbst hatte die Thür offen gelassen: daß in der Natur kein hinreichender Grund der Möglichkeit organisirter Wesen ohne Absicht verborgen liegen könne, wäre „von uns zu vermessen geurtheilt“ (AA V 400:25, L9882). Die spätere Forschung hat diesen Vorbehalt bestätigt, nicht die dreiste Verneinung.</p>
+<p>Was bleibt, ist der methodische Unterschied. Eine functionale Erklärung, die fragt, wozu ein Organ dient, und eine Betrachtung, die ein System so untersucht, als ob es zweckmäßig wäre, leiten die Nachforschung. Sie sind darum nicht dasselbe wie die Behauptung, die Natur habe Zwecke. Auch wer die Entstehung des Auges durch Auswahl erklärt, kann fragen, wozu das Auge dient, ohne damit eine Absicht in der Natur zu behaupten. Das Regulative bleibt vom Constitutiven geschieden, auch wenn die mechanische Erklärung weiter reicht, als Kant 1790 für möglich hielt. Für künstliche Systeme gilt dasselbe: daß ein System durch Optimirung entstanden ist, erklärt seine Entstehung mechanisch; es macht die Rede von seinen Zielen weder zu einem Beweis innerer Zweckmäßigkeit noch zu einem bloßen Unsinn, sondern läßt sie als Heuristik stehen, deren Nutzen zu prüfen ist.</p>
+<p>Endlich ist die eigene Verfehlung nicht zu verschweigen. In <em>Über den Gebrauch teleologischer Principien in der Philosophie</em> (1788) habe ich die teleologische Betrachtung auf die Menschenracen angewandt und ursprüngliche Anlagen angenommen, die die Unterschiede vorausbestimmen sollten (AA VIII 165:37–166:03, L294–298), gegen Forsters Einwürfe (AA VIII 160:37, L115). Das war ein constitutiver Gebrauch eines leitenden Gedankens: aus einem Princip der Betrachtung wurde eine Ordnung der Menschen gemacht. Die Entwicklungslehre, die den Newton des Grashalms gebracht hat, hat auch dieser Eintheilung den Boden entzogen; aber sie mußte nicht erst kommen, damit der Fehler sichtbar würde, denn Forster und Herder haben schon damals widersprochen (N3/Hu3). Die Lehre, daß ein regulatives Princip nicht constitutiv gebraucht werden darf, ist also nicht nur gegen heutige technische Teleologien gerichtet, sondern zuerst gegen meinen eigenen Gebrauch von 1788.</p>
 <hr>
 <h1 id="teleological-judgment">Teleological Judgment<a class="anchor" href="#teleological-judgment" aria-hidden="true">¶</a></h1>
 <h2 id="p1-2">§ 1. The natural purpose and the organized being<a class="anchor" href="#p1-2" aria-hidden="true">¶</a></h2>
@@ -81,6 +143,68 @@
 <li><strong>The claimed necessary condition of a natural purpose:</strong> that the parts are "reciprocally cause and effect of their form" (own translation; AA V 373:18–19, L8768–8769) and that the being possesses "formative power" in itself (own translation; AA V 374:22–23, L8813–8814); and for the status of the consideration of purposes: that the concept of a natural purpose is "a regulative concept for the reflective Judgement" (Bernard, L8728–8729).</li>
 <li><strong>The condition of failure:</strong> If an artificial system can be shown whose parts reciprocally produce one another, which maintains itself, replaces of itself parts of which it has been deprived, repairs itself by its own power, and propagates itself, without the cause of its form lying outside it, then the first half of the thesis is refuted. If, further, it can be shown that the attribution of a goal to a system accomplishes more than the guidance of investigation, namely a determination of the system itself that can be demonstrated independently of any consideration by the observer, then the second half is refuted. So long as neither is shown, the thesis stands.</li>
 </ul>
+<h2 id="p7-2">§ 7. Teleological judgment in Lean<a class="anchor" href="#p7-2" aria-hidden="true">¶</a></h2>
+<p>In <a href="https://github.com/drewarrowood/kant-critique-of-judgment-ai/blob/main/lean/Teleologie.lean">lean/Teleologie.lean</a> a product is described by its parts and their dependence. hervorgebracht i j says that part i produces part j as to its form; urheberVonAussen says whether the cause of the form lies outside the thing.</p>
+<pre><code class="language-lean">structure Erzeugniss where
+  theile : Nat
+  hervorgebracht : Fin theile → Fin theile → Bool
+  urheberVonAussen : Bool
+
+def Wechselseitig (e : Erzeugniss) : Prop :=
+  ∀ j : Fin e.theile,
+    (∃ i : Fin e.theile, i ≠ j ∧ e.hervorgebracht i j = true) ∧
+    (∃ k : Fin e.theile, k ≠ j ∧ e.hervorgebracht j k = true)
+
+structure Naturzweck where
+  ding : Erzeugniss
+  wechselseitig : Wechselseitig ding
+  nichtVonAussen : ding.urheberVonAussen = false
+
+structure Artifact where
+  ding : Erzeugniss
+  vonAussen : ding.urheberVonAussen = true
+
+theorem artifact_not_naturzweck (a : Artifact) (n : Naturzweck) (same : n.ding = a.ding) :
+    False
+</code></pre>
+<p>Wechselseitig expresses the second condition of the natural purpose: the parts are "reciprocally cause and effect of each other's form" (Bernard, L8654). Naturzweck requires in addition that the form does not come from an external author; Artifact requires the opposite, as with the watch, whose cause lies outside it in a being (own translation; AA V 374:12, L8803). From this follows artifact_not_naturzweck: the same thing cannot at once be an artifact with an external author and a natural purpose.</p>
+<p>The file contains two models. The watch uhr has three wheels, none of which produces another, and an external author; uhr_nicht_wechselseitig shows that it does not satisfy reciprocity. The model organismus has three parts, each of which is produced by the next in the circle and produces the next; organismus_wechselseitig shows that it satisfies the condition. These models do not prove that natural purposes exist. They only show that the conditions are not empty and that the watch does not satisfy them. Whether a real thing satisfies them is a question of observation, not of proof.</p>
+<p>The antinomy is represented by the difference of use:</p>
+<pre><code class="language-lean">inductive Maxim where
+  | mechanism
+  | teleologie
+
+inductive Gebrauch where
+  | constitutiv
+  | regulativ
+
+def ConstitutiverWiderstreit (a b : ConstitutiveClaim) : Prop := a.maxim ≠ b.maxim
+
+theorem mechanismus_und_teleologie_constitutiv_widerstreiten :
+    ConstitutiverWiderstreit ⟨.mechanism⟩ ⟨.teleologie⟩ := by
+  intro h
+  exact Maxim.noConfusion h
+
+def RegulativVereinbar (_a _b : RegulativeMaxim) : Prop := True
+
+theorem mechanismus_und_teleologie_regulativ_vereinbar :
+    RegulativVereinbar ⟨.mechanism⟩ ⟨.teleologie⟩ := trivial
+</code></pre>
+<p>If mechanism and teleology are taken as constitutive claims that say how nature is in itself, they conflict. If they are taken as regulative maxims that only guide investigation, they assert nothing that could exclude one another, and they are compatible. The theorem mechanismus_und_teleologie_regulativ_vereinbar is, however, as weak as its definition RegulativVereinbar: this sets compatibility to True. This is to be said honestly. The theorem expresses that regulative maxims raise no claim that could conflict; it does not prove, on a substantive ground, that mechanism and teleology can coexist in research. Kant's real thought is that the concept of a natural purpose is "a regulative concept for the reflective Judgement" (Bernard, L8728–8729), and that teleology, used constitutively, would no longer belong to reflective judgment (own translation; AA V 360:36–361:05, L8287–8293).</p>
+<p>The jump to physico-theology is blocked by a bridge:</p>
+<pre><code class="language-lean">structure SchlussErlaubt (m : Maximengebrauch) (_p : Physikotheologie) : Prop where
+  constitutiv : m.gebrauch = .constitutiv
+
+theorem kein_sprung_vom_regulativen (m : Maximengebrauch) (p : Physikotheologie)
+    (hreg : m.gebrauch = .regulativ) : ¬ SchlussErlaubt m p
+</code></pre>
+<p>The bridge SchlussErlaubt says: an inference from a maxim to a constitutive claim about a world-cause is permitted only if the maxim itself is used constitutively. From this it follows that no such inference is permitted from a teleological maxim used merely regulatively (N1/Hu2). The theorem erlaubt_ist_nicht_bewiesen adds that even a permitted inference proves nothing: whether a world-cause acting according to design is to be assumed remains open, and we cannot judge of it either affirmatively or negatively (own translation; AA V 400:31, L9888). Here too the bridge is a premise that can be disputed; it is not hidden as an axiom.</p>
+<p>The logic here too is the later one. Quantifiers over finite ranges of parts (Fin) and decision by case distinction belong to logic after Frege (R3).</p>
+<h2 id="p8-2">§ 8. Remark on newer concepts of time: deep evolutionary time, the arrow of time, and self-organization<a class="anchor" href="#p8-2" aria-hidden="true">¶</a></h2>
+<p>Kant held it absurd "to hope that another Newton will arise in the future who shall make comprehensible by us the production of a blade of grass according to natural laws which no design has ordered" (Bernard, L850–852, translator's introduction, quoting this passage). This assumption has been shaken by later natural inquiry. The theory of evolution explains the origin of purposively constructed living beings by variation and selection over very long, geological periods; what looks like design can be the result of a history in which no plan was present. The time required for this is far longer than the periods ascribed to the earth in 1790. To this is added thermodynamics: it knows an arrow of time according to which closed processes tend toward equilibrium; and it describes open systems that are kept far from equilibrium and thereby form ordered structures. A living being is such an open system; it maintains its form by exchanging matter and energy with its surroundings.</p>
+<p>These doctrines are not quoted here, because their writings are not on disk; they are NOT YET FETCHED and are named only by their generally known content. As to content, however, it must be said: the assumption that no Newton of the blade of grass can come can no longer be maintained, insofar as it concerns the mechanical explicability of organized forms. Kant himself had left the door open: that no sufficient ground of the possibility of organized beings without design could lie hidden in nature would be judged presumptuously by us (own translation; AA V 400:23–24, L9880–9881). Later research has confirmed this reservation, not the bold denial.</p>
+<p>What remains is the methodological distinction. A functional explanation, which asks what an organ serves, and a consideration that investigates a system as if it were purposive, guide inquiry. They are therefore not the same as the assertion that nature has purposes. Even one who explains the origin of the eye by selection can ask what the eye serves without thereby asserting a design in nature. The regulative remains separated from the constitutive, even if mechanical explanation reaches further than Kant held possible in 1790. The same holds for artificial systems: that a system arose by optimization explains its origin mechanically; it makes talk of its goals neither a proof of inner purposiveness nor mere nonsense, but leaves it standing as a heuristic whose usefulness is to be tested.</p>
+<p>Finally, my own failure is not to be passed over in silence. In <em>On the Use of Teleological Principles in Philosophy</em> (1788) I applied the teleological consideration to the human races and assumed original predispositions that were to predetermine the differences (own translation; AA VIII 165:37–166:03, L294–298), against Forster's objections (AA VIII 160:37, L115). That was a constitutive use of a guiding thought: from a principle of consideration an order of human beings was made. The theory of evolution, which brought the Newton of the blade of grass, has also removed the ground from this division; but it did not have to come for the error to become visible, for Forster and Herder objected already then (N3/Hu3). The doctrine that a regulative principle must not be used constitutively is therefore directed not only against present-day technical teleologies, but first against my own use of 1788.</p>
 <hr>
 <h2 id="hinweis-zu-den-anfuehrungen-note-on-citations">Hinweis zu den Anführungen / Note on citations<a class="anchor" href="#hinweis-zu-den-anfuehrungen-note-on-citations" aria-hidden="true">¶</a></h2>
 <p>Alle deutschen Anführungen wurden maschinell wortgetreu gegen <code>/workspace/kant-seed/sources/</code> geprüft. Akademie-Stellen der <em>Kritik der Urtheilskraft</em> nach den eingebetteten Marken <code>|Seite.Zeile|</code> der Gutenberg-Ausgabe Nr. 55925; „L“ ist die Dateizeile. Englische Anführungen, die Bernard zugeschrieben sind, stammen aus <code>en-kdu-bernard-pg48433.txt</code>; alle übrigen englischen Wiedergaben sind eigene Übersetzung. Für die Schrift von 1788 liegt keine englische Übersetzung auf der Arbeitsplatte (NOT YET FETCHED). Keine A/B-Seitenzahl wird als geprüft ausgegeben (Hg2).</p>
