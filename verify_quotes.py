@@ -3,7 +3,7 @@
 German quotes use „...“; English quotes attributed to a translation on disk use "...".
 Sources: Kant's works in /workspace/kant-seed/sources/; the logic and spacetime shelf and the shelf of critics, biology and physics in
 /workspace/kant-likeness/sources/{logic,spacetime,critics,biology,physics}/.
-A „...“ quotation is a Kant quotation unless its citation names a shelf file (logic/..., spacetime/..., critics/..., biology/... or physics/...);
+A „...“ quotation is a Kant quotation unless its citation names a shelf file (logic/..., spacetime/..., critics/..., biology/..., physics/..., computability/..., interlocutors/... or kant-corpus/...; Kant quotations from kant-corpus/ are checked against that shelf file);
 a "..." quotation is checked when it is attributed to Bernard (Kant) or to a shelf file/author.
 Every checked quotation must also occur inside the cited file lines L (with one line of tolerance).
 Normalization: whitespace collapsed; Gutenberg emphasis '=' and '_' removed; inline markers |p.l| and
@@ -39,12 +39,12 @@ kant={}
 for f in sorted(glob.glob(SRC+'*.txt')):
     kant[os.path.basename(f)]=norm(open(f,encoding='utf-8').read())
 shelf_paths={}
-for f in sorted(glob.glob(SHELF+'logic/*.txt')+glob.glob(SHELF+'spacetime/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'physics/*.txt')+glob.glob(SHELF+'computability/*.txt')):
+for f in sorted(glob.glob(SHELF+'logic/*.txt')+glob.glob(SHELF+'spacetime/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'physics/*.txt')+glob.glob(SHELF+'computability/*.txt')+glob.glob(SHELF+'interlocutors/*.txt')+glob.glob(SHELF+'kant-corpus/*.txt')):
     shelf_paths[os.path.basename(os.path.dirname(f))+'/'+os.path.basename(f)]=f
 de_all=' '.join(v for k,v in kant.items() if k.startswith('de-'))
 en_all=' '.join(v for k,v in kant.items() if k.startswith('en-'))
 
-SHELF_RE=re.compile(r'((?:logic|spacetime|critics|biology|physics|computability)/[\w.\-]+\.txt)')
+SHELF_RE=re.compile(r'((?:logic|spacetime|critics|biology|physics|computability|interlocutors|kant-corpus)/[\w.\-]+\.txt)')
 L_RE=re.compile(r'\bL(\d+)(?:[\u2013-](\d+))?')
 
 def cite_after(t, end, limit=420):
@@ -132,7 +132,7 @@ print(f"Kant German quotations: {len(res['de'])}, mismatches: {len(df)}")
 for x in df: print('  DE MISS', x['file'], '|', x['quote'])
 print(f"Kant English quotations attributed to translations on disk (Bernard): {len(res['en'])}, mismatches: {len(ef)}")
 for x in ef: print('  EN MISS', x['file'], '|', x['quote'])
-print(f"Shelf quotations (logic, spacetime, critics, biology, physics, computability) (verbatim + cited file line L): {len(res['shelf'])}, mismatches: {len(sf)}")
+print(f"Shelf quotations (logic, spacetime, critics, biology, physics, computability, interlocutors, kant-corpus) (verbatim + cited file line L): {len(res['shelf'])}, mismatches: {len(sf)}")
 for x in res['shelf']:
     print('  ', 'OK  ' if x['ok'] else 'MISS', x['file'], x['src'], x['L'], '|', x['quote'])
 print(f"A/B-like page tokens: {len(res['ab'])}")

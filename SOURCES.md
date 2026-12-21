@@ -216,3 +216,43 @@ Shannon: Since the reprint carries no explicit statement of public domain, only 
 All quotations from this shelf are checked by `verify_quotes.py` verbatim against the named file and the stated line L; `computability/` has been added to the shelf folders of the checking script.
 
 Still NOT YET FETCHED and therefore not quoted: Gödel (1931), Turing (1936/37), Church (1936), Post (1936); likewise Boole (1854), which is on the shelf but not quoted here.
+
+## 7. Gesprächspartner und Kritiker; Kants *Anthropologie* (`/workspace/kant-likeness/sources/interlocutors/`, `kant-corpus/`)
+
+Auf Drew Arrowoods Wort (*Keep fetching*, *Yes*) liegen das Regal der Gesprächspartner und Kritiker unter `/workspace/kant-likeness/sources/interlocutors/` (verzeichnet in `SOURCES-INTERLOCUTORS.md`) und Kants spätere Schriften unter `/workspace/kant-likeness/sources/kant-corpus/` (verzeichnet in `SOURCES-KANT-CORPUS.md`). Hier sind nur die Dateien aufgeführt, die in diesem Repositorium angeführt sind. „L“ ist die Zeile der gespeicherten Datei.
+
+| Datei | Werk / Ausgabe | Bytes / Zeilen | Rechtsstand | Angeführt in |
+|---|---|---|---|---|
+| `interlocutors/hegel-1802-glauben-und-wissen-de-pgde-lasson.txt` | G. W. F. Hegel, *Glauben und Wissen* (1802), deutsch; Projekt Gutenberg-DE, Vorlage Lasson 1928 / Meiner 1962 | 303.713 / 407 | Hegels Text gemeinfrei | Teleologie § 10 (L133, L139, L141, L143); Ästhetik § 11 (L133, L135, L137); englisch als eigene Übersetzung |
+| `interlocutors/schopenhauer-kritik-der-kantischen-philosophie-anhang-de-pgde-grisebach.txt` | Arthur Schopenhauer, *Kritik der Kantischen Philosophie*, Anhang zu *Die Welt als Wille und Vorstellung*, Bd. I, deutsch; Grisebach-Ausgabe (Reclam), Projekt Gutenberg-DE | 335.014 / 362 | gemeinfrei | Teleologie § 10 (L20, L56, L356, L360); Ästhetik § 11 (L352, L354, L358) |
+| `interlocutors/schopenhauer-world-as-will-and-idea-vol2-haldane-kemp-en-pg40097.txt` | *The World as Will and Idea*, übers. R. B. Haldane und J. Kemp, englisch; Project Gutenberg Nr. 40097 | 1.046.744 / 15.446 | gemeinfrei | englischer Theil der Teleologie § 10 (L223–224, L4711–4714, L4742–4745, L4756) und der Ästhetik § 11 (L4662–4666, L4666–4667, L4686–4688, L4695–4698, L4731–4732) |
+| `kant-corpus/de-anthropologie-1798-aa07.txt` | Immanuel Kant, *Anthropologie in pragmatischer Hinsicht* (1798), AA VII 117–333; Bonner Kant-Korpus (korpora.org) | 614.308 / 7.128 | Kants Text und die Akademie-Ausgabe gemeinfrei | Ästhetik § 11 (AA VII 119:10–14, L25–29; AA VII 224:21–22, L3560–3561; AA VII 224:27, L3566; AA VII 240:06–12, L4077–4083; AA VII 240:10–11, L4081–4082; AA VII 240:17–19, L4088–4090; AA VII 241:04–05, L4113–4114); englisch als eigene Übersetzung |
+
+Hegel: Angeführt ist nur Hegels eigener Text aus dem Abschnitt *A. Kantische Philosophie* (L75–157). Die Beigaben der Herausgeber (Titelseite, *Vorbemerkung des Verlages*, Lassons *Zur Feststellung des Textes*) werden nicht angeführt. Wo eine Fußnote Hegels (`[Fußnote: Ebenda, § 49, 3. Absatz.]`) innerhalb einer angeführten Stelle steht, ist sie unverändert mit angeführt.
+
+Schopenhauer: Die Seitenmarke `[S. 672]` steht innerhalb einer angeführten Stelle und ist unverändert mit angeführt. Die Seitenangaben, die Schopenhauer selbst zur *Kritik der reinen Vernunft* und zur *Kritik der Urtheilskraft* macht, werden nicht übernommen.
+
+Anthropologie: Eine saubere gemeinfreie englische Übersetzung liegt nicht vor (NOT YET FETCHED); die englischen Wiedergaben sind eigene Übersetzung.
+
+Alle Anführungen aus diesen beiden Regalen werden von `verify_quotes.py` wortgetreu gegen die genannte Datei und gegen die angegebene Zeile L geprüft; `interlocutors/` und `kant-corpus/` sind dazu in die Regalordner des Prüfskripts aufgenommen.
+
+---
+
+## 7. Interlocutors and critics; Kant's *Anthropology* (`/workspace/kant-likeness/sources/interlocutors/`, `kant-corpus/`)
+
+On Drew Arrowood's word (*Keep fetching*, *Yes*), the shelf of interlocutors and critics lies under `/workspace/kant-likeness/sources/interlocutors/` (indexed in `SOURCES-INTERLOCUTORS.md`), and Kant's later writings under `/workspace/kant-likeness/sources/kant-corpus/` (indexed in `SOURCES-KANT-CORPUS.md`). Only the files quoted in this repository are listed here. "L" is the line of the saved file.
+
+| File | Work / edition | Bytes / lines | Rights status | Quoted in |
+|---|---|---|---|---|
+| `interlocutors/hegel-1802-glauben-und-wissen-de-pgde-lasson.txt` | G. W. F. Hegel, *Faith and Knowledge* (1802), German; Projekt Gutenberg-DE, based on Lasson 1928 / Meiner 1962 | 303,713 / 407 | Hegel's text public domain | Teleology § 10 (L133, L139, L141, L143); Aesthetic § 11 (L133, L135, L137); English as own translation |
+| `interlocutors/schopenhauer-kritik-der-kantischen-philosophie-anhang-de-pgde-grisebach.txt` | Arthur Schopenhauer, *Critique of the Kantian Philosophy*, appendix to *The World as Will and Representation*, Vol. I, German; Grisebach edition (Reclam), Projekt Gutenberg-DE | 335,014 / 362 | public domain | Teleology § 10 (L20, L56, L356, L360); Aesthetic § 11 (L352, L354, L358) |
+| `interlocutors/schopenhauer-world-as-will-and-idea-vol2-haldane-kemp-en-pg40097.txt` | *The World as Will and Idea*, trans. R. B. Haldane and J. Kemp, English; Project Gutenberg no. 40097 | 1,046,744 / 15,446 | public domain | English part of Teleology § 10 (L223–224, L4711–4714, L4742–4745, L4756) and of Aesthetic § 11 (L4662–4666, L4666–4667, L4686–4688, L4695–4698, L4731–4732) |
+| `kant-corpus/de-anthropologie-1798-aa07.txt` | Immanuel Kant, *Anthropology from a Pragmatic Point of View* (1798), AA VII 117–333; Bonn Kant corpus (korpora.org) | 614,308 / 7,128 | Kant's text and the Akademie edition public domain | Aesthetic § 11 (AA VII 119:10–14, L25–29; AA VII 224:21–22, L3560–3561; AA VII 224:27, L3566; AA VII 240:06–12, L4077–4083; AA VII 240:10–11, L4081–4082; AA VII 240:17–19, L4088–4090; AA VII 241:04–05, L4113–4114); English as own translation |
+
+Hegel: Only Hegel's own text from the section *A. Kantische Philosophie* (L75–157) is quoted. The editors' additions (title page, "Vorbemerkung des Verlages", Lasson's "Zur Feststellung des Textes") are not quoted. Where a footnote of Hegel's (`[Fußnote: Ebenda, § 49, 3. Absatz.]`) stands within a quoted passage, it is quoted unchanged.
+
+Schopenhauer: The page marker `[S. 672]` stands within a quoted passage and is quoted unchanged. The page references that Schopenhauer himself gives to the *Critique of Pure Reason* and the *Critique of Judgment* are not adopted.
+
+Anthropology: No clean public-domain English translation is available (NOT YET FETCHED); the English renderings are own translation.
+
+All quotations from these two shelves are checked by `verify_quotes.py` verbatim against the named file and the stated line L; `interlocutors/` and `kant-corpus/` have been added to the shelf folders of the checking script.
